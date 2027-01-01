@@ -1,0 +1,3657 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="krem">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F0E4" />
+  <title>Halaman Kita — Decky &amp; Fika</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================
+       TEMA ATMOSFER — EDITORIAL VINTAGE BOTANICAL
+       ========================================= */
+    :root, [data-theme="krem"] {
+      --bg: #F6F0E4;
+      --bg-deep: #ECE2CF;
+      --paper: #FCF9F2;
+      --paper-alt: #F3ECDD;
+      --ink: #2B231D;
+      --ink-soft: #5B4E43;
+      --ink-muted: #847566;
+      --accent: #8A2C32;         /* merah segel lilin */
+      --accent-soft: #EFE0E0;
+      --accent-dark: #681D22;
+      --sage: #4D6249;           /* tinta botani */
+      --sage-soft: #E5ECE2;
+      --brass: #AD8441;          /* emas kuno */
+      --brass-soft: #F3EBD8;
+      --border: rgba(43, 35, 29, 0.14);
+      --border-strong: rgba(43, 35, 29, 0.28);
+      --shadow: 0 10px 28px rgba(43, 35, 29, 0.08), 0 2px 6px rgba(43, 35, 29, 0.04);
+      --shadow-lift: 0 18px 40px rgba(43, 35, 29, 0.14), 0 4px 10px rgba(43, 35, 29, 0.06);
+      --tape-bg: rgba(235, 222, 194, 0.72);
+      --tape-line: rgba(173, 132, 65, 0.22);
+      --grain-opacity: 0.038;
+      --modal-backdrop: rgba(28, 20, 15, 0.56);
+    }
+
+    [data-theme="senja"] {
+      --bg: #F2E7E3;
+      --bg-deep: #E6D6D0;
+      --paper: #FAF4F1;
+      --paper-alt: #EFE2DD;
+      --ink: #302124;
+      --ink-soft: #5E464A;
+      --ink-muted: #8B7074;
+      --accent: #8E3546;
+      --accent-soft: #F0DEE2;
+      --accent-dark: #6B2331;
+      --sage: #5A624E;
+      --sage-soft: #E7E9E2;
+      --brass: #AE7B56;
+      --brass-soft: #F2E6DD;
+      --border: rgba(48, 33, 36, 0.14);
+      --border-strong: rgba(48, 33, 36, 0.26);
+      --shadow: 0 10px 28px rgba(48, 33, 36, 0.09), 0 2px 6px rgba(48, 33, 36, 0.04);
+      --shadow-lift: 0 18px 40px rgba(48, 33, 36, 0.15), 0 4px 10px rgba(48, 33, 36, 0.06);
+      --tape-bg: rgba(226, 201, 194, 0.7);
+      --tape-line: rgba(142, 53, 70, 0.18);
+      --grain-opacity: 0.04;
+      --modal-backdrop: rgba(34, 20, 23, 0.58);
+    }
+
+    [data-theme="malam"] {
+      --bg: #1C1714;
+      --bg-deep: #14100E;
+      --paper: #261F1B;
+      --paper-alt: #2F2621;
+      --ink: #EFE4D4;
+      --ink-soft: #CBBBA6;
+      --ink-muted: #988672;
+      --accent: #C0565B;
+      --accent-soft: rgba(192, 86, 91, 0.16);
+      --accent-dark: #9B3C41;
+      --sage: #88A37F;
+      --sage-soft: rgba(136, 163, 127, 0.15);
+      --brass: #D4AD6B;
+      --brass-soft: rgba(212, 173, 107, 0.14);
+      --border: rgba(239, 228, 212, 0.13);
+      --border-strong: rgba(239, 228, 212, 0.28);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.42), 0 2px 6px rgba(0, 0, 0, 0.25);
+      --shadow-lift: 0 20px 44px rgba(0, 0, 0, 0.55);
+      --tape-bg: rgba(212, 173, 107, 0.22);
+      --tape-line: rgba(239, 228, 212, 0.16);
+      --grain-opacity: 0.055;
+      --modal-backdrop: rgba(8, 6, 5, 0.72);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 84px;
+      transition: background 0.35s ease, color 0.35s ease;
+    }
+
+    /* Tekstur kertas analog lembut */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: var(--grain-opacity);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    @media (min-width: 820px) {
+      body { padding-bottom: 48px; }
+    }
+
+    h1, h2, h3, .font-serif {
+      font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .font-hand { font-family: 'Caveat', cursive; }
+    .font-mono { font-family: 'Courier Prime', 'Courier New', monospace; }
+
+    button, input, textarea, select {
+      font: inherit;
+      color: inherit;
+    }
+
+    /* =========================================
+       LAYOUT & NAVIGASI EDITORIAL
+       ========================================= */
+    .shell {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: inherit;
+      cursor: pointer;
+      background: none;
+      border: 0;
+      padding: 0;
+      text-align: left;
+    }
+
+    .monogram {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--accent);
+      background: var(--paper);
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+      box-shadow: inset 0 0 0 2px var(--paper), inset 0 0 0 3px var(--border);
+      flex-shrink: 0;
+    }
+
+    .brand-text strong {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      line-height: 1;
+      font-weight: 700;
+    }
+
+    .brand-text span {
+      display: block;
+      font-family: 'Courier Prime', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .desktop-nav {
+      display: none;
+      gap: 4px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .desktop-nav { display: flex; }
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--ink);
+      background: var(--paper-alt);
+    }
+
+    .nav-btn.active {
+      background: var(--paper);
+      color: var(--accent);
+      border-color: var(--border-strong);
+      box-shadow: 0 2px 8px rgba(43, 35, 29, 0.06);
+    }
+
+    /* Saklar penulis aktif */
+    .author-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .author-pill {
+      border: 0;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .author-pill.active {
+      background: var(--accent);
+      color: #FCF9F2;
+      box-shadow: 0 2px 6px rgba(138, 44, 50, 0.28);
+    }
+
+    /* Navigasi bawah mobile */
+    .bottom-nav {
+      position: fixed;
+      left: 12px;
+      right: 12px;
+      bottom: max(10px, env(safe-area-inset-bottom));
+      z-index: 45;
+      background: color-mix(in srgb, var(--paper) 94%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-radius: 18px;
+      box-shadow: var(--shadow-lift);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 5px;
+    }
+
+    @media (min-width: 820px) {
+      .bottom-nav { display: none; }
+    }
+
+    .bnav-btn {
+      background: transparent;
+      border: 0;
+      border-radius: 13px;
+      padding: 7px 2px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      color: var(--ink-muted);
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .bnav-btn svg { width: 19px; height: 19px; }
+
+    .bnav-btn.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    /* Views */
+    .view {
+      display: none;
+      padding: 24px 0 36px;
+      animation: pageReveal 0.32s ease;
+    }
+
+    .view.active { display: block; }
+
+    @keyframes pageReveal {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* =========================================
+       KOMPONEN KERTAS, ORNAMEN, TOMBOL
+       ========================================= */
+    .paper-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      padding: 22px;
+      position: relative;
+    }
+
+    .paper-framed {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      padding: 8px;
+      position: relative;
+    }
+
+    .paper-framed-inner {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px 22px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:hover { transform: translateY(-1px); border-color: var(--ink-muted); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #FCF9F2;
+      border-color: var(--accent);
+      box-shadow: 0 4px 12px rgba(138, 44, 50, 0.22);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      border-color: var(--accent-dark);
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #FCF9F2;
+      border-color: var(--sage);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border-color: transparent;
+      color: var(--ink-soft);
+      padding: 6px 10px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--paper-alt);
+      color: var(--ink);
+      border-color: transparent;
+    }
+
+    .btn-sm { padding: 6px 12px; font-size: 12px; }
+    .btn-danger { color: var(--accent); border-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+    .btn-danger:hover { background: var(--accent-soft); }
+
+    .sprig-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 22px 0;
+      color: var(--sage);
+      opacity: 0.78;
+    }
+
+    .sprig-divider::before, .sprig-divider::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      max-width: 140px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-kicker {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--sage);
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(28px, 5vw, 38px);
+      line-height: 1.08;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Tag badge */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    .badge-accent { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 24%, transparent); }
+    .badge-sage { background: var(--sage-soft); color: var(--sage); border-color: color-mix(in srgb, var(--sage) 24%, transparent); }
+    .badge-brass { background: var(--brass-soft); color: var(--brass); border-color: color-mix(in srgb, var(--brass) 30%, transparent); }
+
+    /* =========================================
+       BERANDA (SAMPUL & WAKTU KITA)
+       ========================================= */
+    .hero-grid {
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .postmark-corner {
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      width: 118px;
+      opacity: 0.56;
+      pointer-events: none;
+      transform: rotate(-8deg);
+    }
+
+    @media (max-width: 520px) {
+      .postmark-corner { width: 88px; top: 6px; right: 4px; opacity: 0.36; }
+    }
+
+    .botanical-corner-tl {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      width: 110px;
+      opacity: 0.28;
+      pointer-events: none;
+      color: var(--sage);
+    }
+
+    .hero-issue {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      margin: 0;
+      font-size: clamp(42px, 9vw, 68px);
+      line-height: 0.98;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .hero-title .amp {
+      font-style: italic;
+      color: var(--accent);
+      font-weight: 500;
+      margin: 0 6px;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(18px, 3vw, 22px);
+      color: var(--ink-soft);
+      max-width: 520px;
+      margin: 10px auto 0;
+    }
+
+    .hero-since {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      padding: 5px 14px;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+    }
+
+    /* Counter Utama */
+    .counter-wrap {
+      margin-top: 26px;
+      padding: 20px 14px 18px;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .counter-big {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .counter-unit .num {
+      display: block;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(36px, 7.5vw, 52px);
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-unit .lbl {
+      display: block;
+      font-family: 'Courier Prime', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 5px;
+    }
+
+    .counter-live {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      font-family: 'Courier Prime', monospace;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .counter-total {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    /* Anniversary countdown bar */
+    .milestone-strip {
+      margin-top: 18px;
+      text-align: left;
+      max-width: 560px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .milestone-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 12.5px;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--bg-deep);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--sage), var(--brass), var(--accent));
+      border-radius: 999px;
+      transition: width 0.6s ease;
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* Stats row */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .stat-box {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(43, 35, 29, 0.04);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .stat-box:hover { transform: translateY(-2px); border-color: var(--border-strong); }
+
+    .stat-box .s-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .stat-box .s-lbl {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    /* Grid Beranda Bawah */
+    .home-cols {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .home-cols { grid-template-columns: 1fr; }
+    }
+
+    .quote-note {
+      background: var(--paper-alt);
+      border-left: 3px solid var(--accent);
+      border-radius: 0 12px 12px 0;
+      padding: 16px 18px;
+      margin-top: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .quote-note p {
+      margin: 0;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 19px;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+
+    .quote-note small {
+      display: block;
+      margin-top: 6px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    /* Jejak tonggak */
+    .milestone-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .m-chip {
+      font-size: 11.5px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px dashed var(--border-strong);
+      color: var(--ink-muted);
+      background: var(--paper);
+    }
+
+    .m-chip.reached {
+      border-style: solid;
+      border-color: color-mix(in srgb, var(--sage) 45%, transparent);
+      background: var(--sage-soft);
+      color: var(--sage);
+      font-weight: 600;
+    }
+
+    /* =========================================
+       LINIMASA POLAROID
+       ========================================= */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .search-input, .select-input {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .search-input { flex: 1; min-width: 170px; }
+    .search-input:focus, .select-input:focus { border-color: var(--accent); }
+
+    .filter-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .f-pill {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .f-pill.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .month-group {
+      margin-bottom: 34px;
+    }
+
+    .month-heading {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin: 0 0 18px;
+    }
+
+    .month-heading h3 {
+      margin: 0;
+      font-size: 26px;
+      font-style: italic;
+      color: var(--accent);
+      white-space: nowrap;
+    }
+
+    .month-heading::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--border-strong), transparent);
+    }
+
+    .month-heading span {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .polaroid-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 24px 20px;
+    }
+
+    .polaroid {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 12px 12px 16px;
+      box-shadow: var(--shadow);
+      position: relative;
+      border-radius: 3px;
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .polaroid:nth-child(3n+1) { transform: rotate(-1.1deg); }
+    .polaroid:nth-child(3n+2) { transform: rotate(0.95deg); }
+    .polaroid:nth-child(3n)   { transform: rotate(-0.45deg); }
+
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-4px);
+      box-shadow: var(--shadow-lift);
+      z-index: 3;
+    }
+
+    .washi-tape {
+      position: absolute;
+      top: -10px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 78px;
+      height: 22px;
+      background: repeating-linear-gradient(
+        -45deg,
+        var(--tape-bg),
+        var(--tape-bg) 6px,
+        var(--tape-line) 6px,
+        var(--tape-line) 8px
+      );
+      border-left: 1px dashed rgba(255,255,255,0.45);
+      border-right: 1px dashed rgba(255,255,255,0.45);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.06);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .polaroid:nth-child(even) .washi-tape { transform: translateX(-50%) rotate(2.4deg); }
+
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+    }
+
+    .polaroid-placeholder {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background:
+        radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--sage) 14%, transparent), transparent 60%),
+        radial-gradient(circle at 80% 80%, color-mix(in srgb, var(--accent) 12%, transparent), transparent 55%),
+        var(--paper-alt);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 18px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .polaroid-placeholder .ph-date {
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .polaroid-placeholder .ph-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 21px;
+      line-height: 1.22;
+      color: var(--ink);
+    }
+
+    .polaroid-caption {
+      font-family: 'Caveat', cursive;
+      font-size: 22px;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--ink);
+      margin: 12px 2px 4px;
+    }
+
+    .polaroid-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Courier Prime', monospace;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .polaroid-story {
+      font-size: 13px;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      margin: 0 2px 10px;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .polaroid-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: 0;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--ink-muted);
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: background 0.18s, color 0.18s;
+    }
+
+    .icon-btn:hover { background: var(--paper-alt); color: var(--ink); }
+    .icon-btn.fav-on { color: var(--accent); }
+
+    /* =========================================
+       SURAT (AMPLOP BERSEGEL LILIN & KAPSUL)
+       ========================================= */
+    .envelope-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .envelope {
+      background: var(--paper-alt);
+      border: 1px solid var(--border-strong);
+      border-radius: 6px;
+      padding: 20px 18px 18px;
+      position: relative;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      overflow: hidden;
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .envelope::before {
+      /* Garis lipatan amplop atas */
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 76px;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--ink) 5%, transparent), transparent);
+      clip-path: polygon(0 0, 50% 92%, 100% 0);
+      border-bottom: 1px solid var(--border);
+      pointer-events: none;
+    }
+
+    .envelope::after {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid color-mix(in srgb, var(--border-strong) 45%, transparent);
+      border-radius: 3px;
+      pointer-events: none;
+    }
+
+    .envelope:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .env-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 2;
+    }
+
+    .postage-stamp {
+      width: 48px;
+      height: 58px;
+      background: var(--paper);
+      border: 2px dotted var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-family: 'Courier Prime', monospace;
+      font-size: 8.5px;
+      color: var(--sage);
+      padding: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    }
+
+    .env-label {
+      font-family: 'Courier Prime', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .env-body {
+      position: relative;
+      z-index: 2;
+      margin: 10px 0 8px;
+    }
+
+    .env-to {
+      font-family: 'Caveat', cursive;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+
+    .env-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-style: italic;
+      color: var(--ink-soft);
+      margin-top: 2px;
+    }
+
+    .env-foot {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 8px;
+    }
+
+    .wax-seal {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 32% 30%, #B7464C, var(--accent) 58%, var(--accent-dark));
+      color: #F7ECDC;
+      display: grid;
+      place-items: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 4px 10px rgba(70, 15, 20, 0.35), inset 0 1px 2px rgba(255,255,255,0.28), inset 0 -2px 4px rgba(0,0,0,0.25);
+      border: 2px dashed rgba(247, 236, 220, 0.28);
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .wax-seal.gold {
+      background: radial-gradient(circle at 32% 30%, #D9B675, var(--brass) 60%, #7C5B24);
+      color: #2B231D;
+      border-color: rgba(43, 35, 29, 0.22);
+    }
+
+    .envelope:hover .wax-seal { transform: scale(1.06) rotate(-6deg); }
+
+    /* Stationery view inside modal */
+    .stationery {
+      background:
+        repeating-linear-gradient(
+          transparent,
+          transparent 31px,
+          color-mix(in srgb, var(--border) 62%, transparent) 32px
+        ),
+        var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 8px;
+      padding: 28px 24px;
+      position: relative;
+      line-height: 32px;
+    }
+
+    .stationery-date {
+      font-family: 'Courier Prime', monospace;
+      font-size: 12px;
+      color: var(--ink-muted);
+      text-align: right;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .stationery-greeting {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-style: italic;
+      color: var(--accent);
+      margin: 0 0 8px;
+      line-height: 1.3;
+    }
+
+    .stationery-body {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19.5px;
+      color: var(--ink);
+      white-space: normal;
+      line-height: 32px;
+    }
+
+    .stationery-sign {
+      margin-top: 22px;
+      text-align: right;
+      font-family: 'Caveat', cursive;
+      font-size: 30px;
+      color: var(--accent);
+      line-height: 1.1;
+    }
+
+    /* =========================================
+       IMPIAN & CATATAN KECIL (CHAT)
+       ========================================= */
+    .subtabs {
+      display: inline-flex;
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px;
+      margin-bottom: 18px;
+      gap: 4px;
+    }
+
+    .subtab {
+      border: 0;
+      background: transparent;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      cursor: pointer;
+    }
+
+    .subtab.active {
+      background: var(--paper);
+      color: var(--accent);
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+    }
+
+    .wish-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wish-item {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: border-color 0.2s, opacity 0.2s;
+    }
+
+    .wish-item.done {
+      background: var(--paper-alt);
+      opacity: 0.86;
+    }
+
+    .wish-check {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--border-strong);
+      background: transparent;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: transparent;
+      transition: all 0.2s ease;
+    }
+
+    .wish-item.done .wish-check {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #FCF9F2;
+    }
+
+    .wish-content { flex: 1; min-width: 0; }
+
+    .wish-title {
+      font-weight: 600;
+      font-size: 14.5px;
+      margin: 0;
+    }
+
+    .wish-item.done .wish-title {
+      text-decoration: line-through;
+      color: var(--ink-muted);
+    }
+
+    .wish-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    /* Quick add row */
+    .quick-form {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 600px) {
+      .quick-form { grid-template-columns: 1fr 1fr; }
+      .quick-form input { grid-column: 1 / -1; }
+    }
+
+    /* Mini chat notes */
+    .chat-box {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      max-height: 440px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .bubble-row {
+      display: flex;
+      flex-direction: column;
+      max-width: 82%;
+    }
+
+    .bubble-row.me { align-self: flex-end; align-items: flex-end; }
+    .bubble-row.partner { align-self: flex-start; align-items: flex-start; }
+
+    .bubble {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px 16px 16px 4px;
+      padding: 10px 14px;
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      position: relative;
+      word-break: break-word;
+    }
+
+    .bubble-row.me .bubble {
+      background: var(--accent);
+      color: #FCF9F2;
+      border-color: var(--accent);
+      border-radius: 16px 16px 4px 16px;
+    }
+
+    .bubble-meta {
+      font-family: 'Courier Prime', monospace;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sticker-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .sticker-chip {
+      border: 1px solid var(--border);
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .sticker-chip:hover { border-color: var(--accent); }
+
+    .chat-composer {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .chat-composer input {
+      flex: 1;
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chat-composer input:focus { border-color: var(--accent); }
+
+    /* =========================================
+       RUANG (PENGATURAN, TEMA, SINKRONISASI)
+       ========================================= */
+    .settings-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .settings-grid { grid-template-columns: 1fr; }
+    }
+
+    .theme-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .theme-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      cursor: pointer;
+      text-align: center;
+      background: var(--paper);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .theme-card.active { border-color: var(--accent); transform: translateY(-2px); }
+
+    .theme-swatch {
+      height: 36px;
+      border-radius: 7px;
+      margin-bottom: 6px;
+      display: flex;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+
+    .theme-swatch span { flex: 1; }
+
+    .theme-card strong { display: block; font-size: 12.5px; }
+    .theme-card small { font-size: 10.5px; color: var(--ink-muted); }
+
+    /* Form elements */
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      margin-bottom: 5px;
+    }
+
+    .field input[type="text"],
+    .field input[type="date"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field textarea { min-height: 110px; resize: vertical; }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--accent); }
+
+    .field-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .field-row { grid-template-columns: 1fr; }
+    }
+
+    .photo-drop {
+      border: 1.5px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 14px;
+      text-align: center;
+      background: var(--bg);
+      cursor: pointer;
+    }
+
+    .photo-drop:hover { border-color: var(--accent); }
+
+    .photo-preview-wrap {
+      position: relative;
+      margin-top: 10px;
+      display: inline-block;
+      max-width: 100%;
+    }
+
+    .photo-preview-wrap img {
+      max-height: 190px;
+      max-width: 100%;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+
+    .mood-picker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mood-chip {
+      border: 1px solid var(--border-strong);
+      background: var(--paper);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .mood-chip.active {
+      background: var(--sage);
+      color: #FCF9F2;
+      border-color: var(--sage);
+    }
+
+    details.sync-details {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      padding: 12px 14px;
+      margin-top: 12px;
+    }
+
+    details.sync-details summary {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--ink-soft);
+    }
+
+    /* =========================================
+       MODAL & LIGHTBOX & TOAST
+       ========================================= */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-backdrop);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-box {
+      background: var(--paper);
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lift);
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      position: relative;
+      animation: modalPop 0.24s ease;
+    }
+
+    .modal-box.wide { max-width: 680px; }
+
+    @keyframes modalPop {
+      from { opacity: 0; transform: translateY(14px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-head h3 { margin: 0; font-size: 26px; line-height: 1.1; }
+
+    .modal-close {
+      background: var(--paper-alt);
+      border: 1px solid var(--border);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      color: var(--ink-soft);
+      flex-shrink: 0;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+      width: min(92vw, 380px);
+    }
+
+    .toast {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      text-align: center;
+      box-shadow: var(--shadow-lift);
+      animation: toastIn 0.25s ease;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(-8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      color: var(--ink-muted);
+      border: 1px dashed var(--border-strong);
+      border-radius: 14px;
+      background: var(--paper-alt);
+    }
+
+    .empty-state h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      color: var(--ink-soft);
+      margin: 8px 0 4px;
+    }
+
+    .storage-bar {
+      height: 8px;
+      background: var(--bg-deep);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+
+    .storage-bar > div {
+      height: 100%;
+      background: var(--sage);
+      transition: width 0.3s ease;
+    }
+
+    .hint { font-size: 12px; color: var(--ink-muted); margin: 4px 0 0; }
+    .sync-dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
+      margin-right: 5px;
+    }
+    .sync-dot.local { background: var(--brass); }
+
+    @media print {
+      .topbar, .bottom-nav, .hero-actions, .toolbar, .btn { display: none !important; }
+      body { background: #fff; color: #000; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============== HEADER ============== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <button class="brand" data-nav="beranda" aria-label="Ke Beranda">
+        <span class="monogram" id="hdrMonogram">D&amp;F</span>
+        <span class="brand-text">
+          <strong>Halaman Kita</strong>
+          <span id="hdrSubtitle">14 • 07 • 23</span>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Navigasi Utama">
+        <button class="nav-btn active" data-nav="beranda">Beranda</button>
+        <button class="nav-btn" data-nav="linimasa">Linimasa</button>
+        <button class="nav-btn" data-nav="surat">Surat</button>
+        <button class="nav-btn" data-nav="impian">Impian &amp; Catatan</button>
+        <button class="nav-btn" data-nav="ruang">Ruang</button>
+      </nav>
+
+      <div class="author-switch" title="Pilih siapa yang sedang menulis">
+        <button class="author-pill" id="pillP1" data-author="p1">Decky</button>
+        <button class="author-pill" id="pillP2" data-author="p2">Fika</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+
+    <!-- ============== VIEW 1: BERANDA ============== -->
+    <section class="view active" id="view-beranda">
+      <div class="paper-framed">
+        <div class="paper-framed-inner">
+          <!-- Ornamen Botani Sudut Kiri Atas -->
+          <svg class="botanical-corner-tl" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="1.2">
+            <path d="M12 108 C 20 68, 45 38, 102 14" stroke-linecap="round"/>
+            <path d="M28 76 C 14 70, 12 55, 22 50 C 28 60, 29 70, 28 76 Z"/>
+            <path d="M46 56 C 42 40, 52 28, 62 32 C 58 44, 52 52, 46 56 Z"/>
+            <path d="M68 38 C 72 24, 86 18, 92 26 C 84 35, 75 37, 68 38 Z"/>
+            <path d="M36 72 C 48 72, 60 66, 62 56 C 50 58, 42 64, 36 72 Z"/>
+            <path d="M58 50 C 70 50, 82 44, 86 36 C 74 36, 65 42, 58 50 Z"/>
+          </svg>
+
+          <!-- Cap Pos Lingkaran -->
+          <svg class="postmark-corner" viewBox="0 0 150 90" fill="none" stroke="currentColor" style="color:var(--accent)">
+            <circle cx="44" cy="45" r="34" stroke-width="1.4" />
+            <circle cx="44" cy="45" r="28" stroke-width="0.9" stroke-dasharray="2 2"/>
+            <text x="44" y="37" text-anchor="middle" font-family="Courier Prime, monospace" font-size="8.5" fill="currentColor" stroke="none">ARSIP KITA</text>
+            <text x="44" y="49" text-anchor="middle" font-family="Courier Prime, monospace" font-size="9.5" font-weight="700" fill="currentColor" stroke="none" id="svgPostmarkDate">14•07•23</text>
+            <text x="44" y="61" text-anchor="middle" font-family="Courier Prime, monospace" font-size="8" fill="currentColor" stroke="none" id="svgPostmarkMono">D &amp; F</text>
+            <path d="M82 32 Q 96 26, 110 32 T 140 32" stroke-width="1.1"/>
+            <path d="M82 41 Q 96 35, 110 41 T 140 41" stroke-width="1.1"/>
+            <path d="M82 50 Q 96 44, 110 50 T 140 50" stroke-width="1.1"/>
+            <path d="M82 59 Q 96 53, 110 59 T 140 59" stroke-width="1.1"/>
+          </svg>
+
+          <div class="hero-grid">
+            <div class="hero-issue">EDISI PRIBADI &bull; ARSIP DUA HATI</div>
+            <h1 class="hero-title">
+              <span id="heroP1">Decky</span>
+              <span class="amp">&amp;</span>
+              <span id="heroP2">Fika</span>
+            </h1>
+            <p class="hero-tagline">Halaman-halaman yang terus bertambah, ditulis pelan berdua untuk disimpan sepanjang waktu.</p>
+            <div class="hero-since" id="heroSince">SEJAK 14 JULI 2023</div>
+
+            <!-- Penghitung Waktu Hidup -->
+            <div class="counter-wrap">
+              <div class="counter-big">
+                <div class="counter-unit"><span class="num" id="cntYears">0</span><span class="lbl">Tahun</span></div>
+                <div class="counter-unit"><span class="num" id="cntMonths">0</span><span class="lbl">Bulan</span></div>
+                <div class="counter-unit"><span class="num" id="cntDays">0</span><span class="lbl">Hari</span></div>
+              </div>
+              <div class="counter-live">
+                <span id="cntHMS">00 jam • 00 menit • 00 detik</span>
+                <span class="counter-total" id="cntTotalDays">0 hari bersama</span>
+              </div>
+
+              <div class="milestone-strip">
+                <div class="milestone-meta">
+                  <span id="nextAnnivLabel">Menuju Anniversary ke-4</span>
+                  <strong id="nextAnnivCountdown">— hari lagi</strong>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="annivProgress" style="width:0%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-actions">
+              <button class="btn btn-primary" id="btnQuickMemory">＋ Tambah Kenangan</button>
+              <button class="btn" id="btnQuickLetter">✉ Tulis Surat</button>
+              <button class="btn" data-nav="impian">✧ Impian &amp; Catatan</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistik Arsip Hidup -->
+      <div class="stats-grid">
+        <div class="stat-box" data-nav="linimasa">
+          <div class="s-num" id="statMemories">0</div>
+          <div class="s-lbl">Kenangan Tersimpan</div>
+        </div>
+        <div class="stat-box" data-nav="surat">
+          <div class="s-num" id="statLetters">0</div>
+          <div class="s-lbl">Surat &amp; Kapsul</div>
+        </div>
+        <div class="stat-box" data-nav="impian">
+          <div class="s-num" id="statWishes">0/0</div>
+          <div class="s-lbl">Impian Tercapai</div>
+        </div>
+        <div class="stat-box" data-nav="impian" data-subtab="catatan">
+          <div class="s-num" id="statNotes">0</div>
+          <div class="s-lbl">Catatan Singkat</div>
+        </div>
+      </div>
+
+      <!-- Catatan Pilihan -->
+      <div class="quote-note">
+        <div>
+          <p id="dailyQuoteText">“Tidak harus selalu megah; duduk berdua sambil bercerita tentang hari yang biasa saja sudah cukup membuatku ingin pulang lagi esok hari.”</p>
+          <small id="dailyQuoteMeta">— Pesan tersimpan di sampul halaman</small>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="btnEditQuote" title="Ubah pesan sampul">✎</button>
+      </div>
+
+      <div class="sprig-divider">
+        <svg width="46" height="18" viewBox="0 0 46 18" fill="none" stroke="currentColor" stroke-width="1.2">
+          <path d="M2 9 C14 9, 20 9, 44 9"/>
+          <path d="M16 9 C13 4, 9 4, 8 7 C11 8, 13 9, 16 9Z"/>
+          <path d="M30 9 C33 4, 37 4, 38 7 C35 8, 33 9, 30 9Z"/>
+          <circle cx="23" cy="9" r="2.2" fill="currentColor"/>
+        </svg>
+      </div>
+
+      <div class="home-cols">
+        <div class="paper-card">
+          <div class="section-kicker">Sorotan Terbaru</div>
+          <h3 style="margin:0 0 12px; font-size:26px;">Kenangan Paling Akhir</h3>
+          <div id="homeLatestMemory"></div>
+        </div>
+
+        <div class="paper-card">
+          <div class="section-kicker">Jejak Waktu</div>
+          <h3 style="margin:0 0 6px; font-size:26px;">Tonggak Perjalanan</h3>
+          <p class="hint">Otomatis ditandai berdasarkan tanggal jadian kita.</p>
+          <div class="milestone-chips" id="milestoneChips"></div>
+          <hr style="border:0; border-top:1px dashed var(--border-strong); margin:18px 0 14px;" />
+          <div class="section-kicker">Surat Terakhir</div>
+          <div id="homeLatestLetter"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============== VIEW 2: LINIMASA ============== -->
+    <section class="view" id="view-linimasa">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Arsip Polaroid Otomatis</div>
+          <h2 class="section-title">Linimasa Kita</h2>
+          <p class="section-sub">Setiap kenangan baru otomatis tersusun rapi berdasarkan bulan dan tahun kejadian.</p>
+        </div>
+        <button class="btn btn-primary" id="btnAddMemory">＋ Tambah Kenangan</button>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" class="search-input" id="memSearch" placeholder="Cari judul, tempat, atau cerita..." />
+        <select class="select-input" id="memYearFilter" aria-label="Filter tahun">
+          <option value="all">Semua Tahun</option>
+        </select>
+        <div class="filter-pills">
+          <button class="f-pill active" data-mfilter="all">Semua</button>
+          <button class="f-pill" data-mfilter="fav">★ Favorit</button>
+          <button class="f-pill" data-mfilter="p1" id="mfilterP1">Decky</button>
+          <button class="f-pill" data-mfilter="p2" id="mfilterP2">Fika</button>
+        </div>
+      </div>
+
+      <div id="timelineContainer"></div>
+    </section>
+
+    <!-- ============== VIEW 3: SURAT ============== -->
+    <section class="view" id="view-surat">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Korespondensi &amp; Kapsul Waktu</div>
+          <h2 class="section-title">Kotak Surat</h2>
+          <p class="section-sub">Amplop bersegel lilin untuk pesan yang ingin dibaca berulang kali — atau dikunci untuk hari depan.</p>
+        </div>
+        <button class="btn btn-primary" id="btnAddLetter">✉ Tulis Surat Baru</button>
+      </div>
+
+      <div class="envelope-grid" id="lettersContainer"></div>
+    </section>
+
+    <!-- ============== VIEW 4: IMPIAN & CATATAN ============== -->
+    <section class="view" id="view-impian">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Rencana &amp; Obrolan Kecil</div>
+          <h2 class="section-title">Impian &amp; Catatan</h2>
+          <p class="section-sub">Centang impian yang tercapai lalu ubah menjadi Polaroid dalam satu ketukan.</p>
+        </div>
+      </div>
+
+      <div class="subtabs">
+        <button class="subtab active" data-stab="impian">Daftar Impian</button>
+        <button class="subtab" data-stab="catatan">Catatan Kecil</button>
+      </div>
+
+      <!-- Sub-panel Impian -->
+      <div id="panel-impian">
+        <form class="quick-form" id="wishForm">
+          <input type="text" class="search-input" style="border-radius:10px" id="wishInput" placeholder="Tulis satu impian baru (misal: Piknik sore bawa termos kopi)..." required />
+          <select class="select-input" style="border-radius:10px" id="wishCat">
+            <option value="Momen Kecil">Momen Kecil</option>
+            <option value="Tempat Dituju">Tempat Dituju</option>
+            <option value="Kuliner & Ngopi">Kuliner &amp; Ngopi</option>
+            <option value="Tujuan Besar">Tujuan Besar</option>
+          </select>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </form>
+
+        <div class="filter-pills" style="margin-bottom:14px;">
+          <button class="f-pill active" data-wfilter="all">Semua</button>
+          <button class="f-pill" data-wfilter="open">Belum Tercapai</button>
+          <button class="f-pill" data-wfilter="done">Sudah Tercapai</button>
+        </div>
+
+        <div class="wish-list" id="wishContainer"></div>
+      </div>
+
+      <!-- Sub-panel Catatan Kecil -->
+      <div id="panel-catatan" style="display:none">
+        <div class="chat-box" id="chatContainer"></div>
+        <div class="sticker-row">
+          <button type="button" class="sticker-chip" data-sticker="Kangen sebentar 🤍">🤍 Kangen</button>
+          <button type="button" class="sticker-chip" data-sticker="Jangan lupa makan &amp; minum air ya 🌿">🌿 Pengingat</button>
+          <button type="button" class="sticker-chip" data-sticker="Kopi sore yuk kapan-kapan ☕">☕ Ajak Ngopi</button>
+          <button type="button" class="sticker-chip" data-sticker="Terima kasih sudah bertahan sejauh ini 💌">💌 Terima kasih</button>
+          <button type="button" class="sticker-chip" data-sticker="Hati-hati di jalan pulang 🌙">🌙 Hati-hati</button>
+        </div>
+        <form class="chat-composer" id="chatForm">
+          <input type="text" id="chatInput" placeholder="Tinggalkan pesan singkat untuk pasanganmu..." required />
+          <button type="submit" class="btn btn-primary">Kirim</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ============== VIEW 5: RUANG ============== -->
+    <section class="view" id="view-ruang">
+      <div class="section-head">
+        <div>
+          <div class="section-kicker">Pengaturan &amp; Berbagi Dua HP</div>
+          <h2 class="section-title">Ruang Kita</h2>
+          <p class="section-sub">
+            <span class="sync-dot local" id="syncDot"></span>
+            <span id="syncStatusText">Mode Penyimpanan Lokal (siap offline &amp; backup JSON)</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="settings-grid">
+        <!-- Identitas -->
+        <div class="paper-card">
+          <h3 style="margin:0 0 12px; font-size:24px;">Identitas Halaman</h3>
+          <form id="profileForm">
+            <div class="field-row">
+              <div class="field">
+                <label for="cfgP1">Nama Pertama</label>
+                <input type="text" id="cfgP1" required />
+              </div>
+              <div class="field">
+                <label for="cfgP2">Nama Kedua</label>
+                <input type="text" id="cfgP2" required />
+              </div>
+            </div>
+            <div class="field">
+              <label for="cfgStart">Tanggal Jadian</label>
+              <input type="date" id="cfgStart" required />
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Simpan Identitas</button>
+          </form>
+        </div>
+
+        <!-- Tema Atmosfer -->
+        <div class="paper-card">
+          <h3 style="margin:0 0 6px; font-size:24px;">Tema Atmosfer</h3>
+          <p class="hint">Ubah nuansa kertas sesuai suasana hati.</p>
+          <div class="theme-cards">
+            <button type="button" class="theme-card active" data-theme-pick="krem">
+              <div class="theme-swatch">
+                <span style="background:#F6F0E4"></span>
+                <span style="background:#8A2C32"></span>
+                <span style="background:#4D6249"></span>
+              </div>
+              <strong>Kertas Krem</strong>
+              <small>Pagi Hangat</small>
+            </button>
+            <button type="button" class="theme-card" data-theme-pick="senja">
+              <div class="theme-swatch">
+                <span style="background:#F2E7E3"></span>
+                <span style="background:#8E3546"></span>
+                <span style="background:#5A624E"></span>
+              </div>
+              <strong>Senja Mawar</strong>
+              <small>Sore Arsip</small>
+            </button>
+            <button type="button" class="theme-card" data-theme-pick="malam">
+              <div class="theme-swatch">
+                <span style="background:#1C1714"></span>
+                <span style="background:#C0565B"></span>
+                <span style="background:#D4AD6B"></span>
+              </div>
+              <strong>Malam Lilin</strong>
+              <small>Surat Malam</small>
+            </button>
+          </div>
+          <div style="margin-top:16px;">
+            <label style="font-size:12px; font-weight:600; color:var(--ink-soft);">Kapasitas Penyimpanan Lokal</label>
+            <div class="storage-bar"><div id="storageFill" style="width:1%"></div></div>
+            <p class="hint" id="storageText">0 KB terpakai</p>
+          </div>
+        </div>
+
+        <!-- Berbagi & Gabung Otomatis (JSON) -->
+        <div class="paper-card">
+          <h3 style="margin:0 0 6px; font-size:24px;">Kirim &amp; Gabung Data Berdua</h3>
+          <p class="hint">
+            Kirim file cadangan <strong>.json</strong> lewat WhatsApp ke pasanganmu. Saat diimpor, aplikasi otomatis <strong>menggabungkan</strong> kenangan, surat, impian, dan catatan baru tanpa menghapus isi lama.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+            <button class="btn btn-primary btn-sm" id="btnExportJson">↓ Unduh Backup (.json)</button>
+            <label class="btn btn-sm" style="cursor:pointer;">
+              ↑ Impor &amp; Gabung
+              <input type="file" id="importFileInput" accept=".json,application/json" hidden />
+            </label>
+          </div>
+          <div style="margin-top:10px;">
+            <button class="btn btn-ghost btn-sm" id="btnCopySnapshot">Salin Ringkasan Arsip (Teks)</button>
+          </div>
+        </div>
+
+        <!-- Kelola Data -->
+        <div class="paper-card">
+          <h3 style="margin:0 0 6px; font-size:24px;">Kelola Contoh &amp; Arsip</h3>
+          <p class="hint">Kamu bisa menghapus contoh awal kapan saja agar halaman berisi cerita asli kalian berdua.</p>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:14px;">
+            <button class="btn btn-sm" id="btnLoadSamples">↺ Tambah Contoh Awal</button>
+            <button class="btn btn-sm btn-danger" id="btnClearAll">Kosongkan Semua</button>
+          </div>
+
+          <details class="sync-details">
+            <summary>Opsional: Sambungkan Firebase (Live Sync Online)</summary>
+            <p class="hint" style="margin-top:8px;">
+              Jika suatu saat ingin sinkronisasi otomatis real-time tanpa kirim file JSON, tempel JSON config web app Firebase (Firestore aktif) dan Kode Ruang berdua di bawah.
+            </p>
+            <div class="field" style="margin-top:10px;">
+              <label for="fbRoom">Kode Ruang Bersama</label>
+              <input type="text" id="fbRoom" placeholder="decky-fika-140723" />
+            </div>
+            <div class="field">
+              <label for="fbConfig">Firebase Config (JSON)</label>
+              <textarea id="fbConfig" style="min-height:86px; font-family:'Courier Prime',monospace; font-size:12px;" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","appId":"..."}'></textarea>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button class="btn btn-sage btn-sm" id="btnConnectFb">Simpan &amp; Sinkronkan</button>
+              <button class="btn btn-ghost btn-sm" id="btnDisconnectFb">Putus Firebase</button>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============== BOTTOM NAV MOBILE ============== -->
+  <nav class="bottom-nav" aria-label="Navigasi Mobile">
+    <button class="bnav-btn active" data-nav="beranda">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button class="bnav-btn" data-nav="linimasa">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+      <span>Linimasa</span>
+    </button>
+    <button class="bnav-btn" data-nav="surat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      <span>Surat</span>
+    </button>
+    <button class="bnav-btn" data-nav="impian">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>
+      <span>Impian</span>
+    </button>
+    <button class="bnav-btn" data-nav="ruang">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Ruang</span>
+    </button>
+  </nav>
+
+  <!-- ============== MODAL KENANGAN (TAMBAH/EDIT) ============== -->
+  <div class="modal-overlay" id="modalMemory">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="memModalTitle">Tambah Kenangan Baru</h3>
+        <button class="modal-close" data-close="modalMemory" aria-label="Tutup">×</button>
+      </div>
+      <form id="memoryForm">
+        <input type="hidden" id="memId" />
+        <div class="field">
+          <label for="memTitle">Judul / Caption Polaroid</label>
+          <input type="text" id="memTitle" placeholder="Contoh: Kopi sore sambil kehujanan" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="memDate">Tanggal Kejadian</label>
+            <input type="date" id="memDate" required />
+          </div>
+          <div class="field">
+            <label for="memLocation">Tempat (opsional)</label>
+            <input type="text" id="memLocation" placeholder="Misal: Kedai sudut jalan" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Suasana Hari Itu</label>
+          <div class="mood-picker" id="moodPicker">
+            <button type="button" class="mood-chip active" data-mood="Hangat">☕ Hangat</button>
+            <button type="button" class="mood-chip" data-mood="Lucu">☺ Lucu</button>
+            <button type="button" class="mood-chip" data-mood="Tenang">🌿 Tenang</button>
+            <button type="button" class="mood-chip" data-mood="Haru">✉ Haru</button>
+            <button type="button" class="mood-chip" data-mood="Spesial">✦ Spesial</button>
+          </div>
+        </div>
+        <div class="field">
+          <label>Foto Kenangan (opsional — otomatis dikompres)</label>
+          <label class="photo-drop" for="memPhotoInput">
+            <span id="photoDropLabel">Ketuk untuk pilih foto dari galeri HP</span>
+            <input type="file" id="memPhotoInput" accept="image/*" hidden />
+          </label>
+          <div id="photoPreviewArea" style="display:none; text-align:center;">
+            <div class="photo-preview-wrap">
+              <img id="memPhotoPreview" alt="Pratinjau foto" />
+            </div>
+            <div class="hint" id="photoSizeHint"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="btnRemovePhoto">Hapus foto</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="memStory">Cerita Singkat</label>
+          <textarea id="memStory" placeholder="Tulis detail kecil yang ingin selalu diingat..."></textarea>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <label style="display:flex; align-items:center; gap:6px; font-size:13px; cursor:pointer;">
+            <input type="checkbox" id="memFav" /> Tandai sebagai favorit ★
+          </label>
+          <div style="display:flex; gap:8px;">
+            <button type="button" class="btn btn-ghost" data-close="modalMemory">Batal</button>
+            <button type="submit" class="btn btn-primary">Simpan Kenangan</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============== MODAL DETAIL KENANGAN / LIGHTBOX ============== -->
+  <div class="modal-overlay" id="modalMemoryDetail">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="detTitle">Detail Kenangan</h3>
+        <button class="modal-close" data-close="modalMemoryDetail" aria-label="Tutup">×</button>
+      </div>
+      <div id="detContent"></div>
+    </div>
+  </div>
+
+  <!-- ============== MODAL TULIS SURAT ============== -->
+  <div class="modal-overlay" id="modalLetterWrite">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Tulis Surat Baru</h3>
+        <button class="modal-close" data-close="modalLetterWrite" aria-label="Tutup">×</button>
+      </div>
+      <form id="letterForm">
+        <div class="field-row">
+          <div class="field">
+            <label for="letTo">Ditujukan Untuk</label>
+            <select id="letTo"></select>
+          </div>
+          <div class="field">
+            <label for="letCity">Kota / Tempat Ditulis</label>
+            <input type="text" id="letCity" placeholder="Misal: Kota Metro" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="letTitle">Perihal / Judul Amplop</label>
+          <input type="text" id="letTitle" placeholder="Contoh: Untuk malam ketika kita lelah" required />
+        </div>
+        <div class="field">
+          <label for="letBody">Isi Surat</label>
+          <textarea id="letBody" style="min-height:160px;" placeholder="Tuliskan apa yang sedang ada di pikiranmu..." required></textarea>
+        </div>
+        <div class="field">
+          <label for="letUnlock">Kapsul Waktu — Kunci sampai tanggal (opsional)</label>
+          <input type="date" id="letUnlock" />
+          <p class="hint">Kosongkan bila surat ingin langsung bisa dibuka kapan saja.</p>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-ghost" data-close="modalLetterWrite">Batal</button>
+          <button type="submit" class="btn btn-primary">Segel &amp; Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============== MODAL BACA SURAT ============== -->
+  <div class="modal-overlay" id="modalLetterRead">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="readModalTitle">Surat Terbuka</h3>
+        <button class="modal-close" data-close="modalLetterRead" aria-label="Tutup">×</button>
+      </div>
+      <div id="readLetterContent"></div>
+    </div>
+  </div>
+
+  <!-- ============== MODAL PESAN SAMPUL ============== -->
+  <div class="modal-overlay" id="modalQuote">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>Ubah Pesan di Sampul</h3>
+        <button class="modal-close" data-close="modalQuote" aria-label="Tutup">×</button>
+      </div>
+      <form id="quoteForm">
+        <div class="field">
+          <label for="quoteInput">Kalimat yang ditampilkan di Beranda</label>
+          <textarea id="quoteInput" required></textarea>
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:8px;">
+          <button type="button" class="btn btn-ghost" data-close="modalQuote">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Pesan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =========================================
+         KONFIGURASI & PENYIMPANAN
+         ========================================= */
+      const STORAGE_KEY = 'halaman_kita_decky_fika_v1';
+      const FB_KEY = 'halaman_kita_fb_cfg_v1';
+      const MONTHS_ID = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+      const MONTHS_SHORT = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+
+      function uid(prefix) {
+        return prefix + '_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+      }
+
+      function defaultData() {
+        return {
+          profile: {
+            p1: 'Decky',
+            p2: 'Fika',
+            startDate: '2023-07-14',
+            theme: 'krem',
+            dailyQuote: 'Tidak harus selalu megah; duduk berdua sambil bercerita tentang hari yang biasa saja sudah cukup membuatku ingin pulang lagi esok hari.',
+            dailyQuoteBy: 'Decky'
+          },
+          activeAuthor: 'p1',
+          memories: [
+            {
+              id: 'mem_seed_1',
+              title: 'Awal dari Semua Halaman',
+              date: '2023-07-14',
+              location: 'Hari Pertama Kita',
+              mood: 'Spesial',
+              story: 'Tanggal yang membuat kalender terasa berbeda sejak hari itu. Kita belum tahu sejauh apa cerita ini akan berjalan, tapi kita memilih untuk memulainya bersama.',
+              author: 'p1',
+              fav: true,
+              photo: '',
+              createdAt: 1689292800000
+            },
+            {
+              id: 'mem_seed_2',
+              title: 'Genap Satu Tahun Pertama',
+              date: '2024-07-14',
+              location: 'Anniversary ke-1',
+              mood: 'Hangat',
+              story: 'Dua belas bulan berlalu begitu cepat—penuh tawa kecil, belajar saling mengerti, dan menemukan ritme kita sendiri tanpa harus terburu-buru.',
+              author: 'p2',
+              fav: true,
+              photo: '',
+              createdAt: 1720915200000
+            },
+            {
+              id: 'mem_seed_3',
+              title: 'Tiga Tahun & Satu Buku Kenangan',
+              date: '2026-07-14',
+              location: 'Anniversary ke-3',
+              mood: 'Haru',
+              story: 'Tiga tahun bersama terasa seperti membaca bab paling jujur dalam hidup. Semoga setiap langkah setelah ini tetap menemukan ruang untuk duduk tenang berdua.',
+              author: 'p1',
+              fav: true,
+              photo: '',
+              createdAt: 1783987200000
+            },
+            {
+              id: 'mem_seed_4',
+              title: 'Membuka Lembar Tahun 2027',
+              date: '2027-01-01',
+              location: 'Awal Tahun Baru',
+              mood: 'Tenang',
+              story: 'Ruang arsip kecil ini mulai kita isi di hari pertama tahun 2027. Tambah foto, surat, atau hal receh apa pun kapan saja—semuanya tersimpan di sini.',
+              author: 'p1',
+              fav: false,
+              photo: '',
+              createdAt: 1798761600000
+            }
+          ],
+          letters: [
+            {
+              id: 'let_seed_1',
+              from: 'p1',
+              to: 'p2',
+              city: 'Kota Metro',
+              title: 'Terima kasih sudah selalu menemani',
+              date: '2026-12-31',
+              unlockDate: '',
+              body: 'Fika,\n\nKalau nanti kita membuka halaman ini lagi beberapa tahun ke depan, aku cuma mau mengingatkan satu hal sederhana: di antara semua rencana dan kesibukan yang datang berganti, terima kasih sudah tetap sabar berjalan di sampingku sejak 14 Juli 2023.\n\nAku bikin ruang kecil ini supaya foto-foto sederhana, lelucon receh, dan doa yang kadang lupa kita ucapkan nggak hilang tertimbun galeri HP. Isi sesukamu ya—tulis apa pun yang lewat di kepalamu.',
+              createdAt: 1798675200000
+            },
+            {
+              id: 'let_seed_2',
+              from: 'p2',
+              to: 'p1',
+              city: 'Tempat Biasa',
+              title: 'Catatan balasan kecil di akhir tahun',
+              date: '2027-01-01',
+              unlockDate: '',
+              body: 'Decky,\n\nSenang sekali akhirnya kita punya buku harian kecil yang bisa ditambah terus. Jangan lupa istirahat di sela-sela semua urusanmu, makan yang benar, dan kalau capek boleh banget cerita di sini.\n\nSelamat membuka lembaran baru bareng-bareng di tahun ini.',
+              createdAt: 1798765200000
+            },
+            {
+              id: 'let_seed_capsule',
+              from: 'p1',
+              to: 'p2',
+              city: 'Kapsul Waktu',
+              title: 'Untuk Kita di Anniversary ke-4',
+              date: '2027-01-01',
+              unlockDate: '2027-07-14',
+              body: 'Selamat empat tahun, Fika — 14 Juli 2027.\n\nSaat surat ini akhirnya bisa dibuka, semoga semua yang sedang kita perjuangkan di awal tahun tadi sudah mulai menemukan jalannya satu per satu. Terima kasih karena masih di sini, merayakan hari yang sama dengan perasaan yang makin tenang.\n\nMari kita tulis bab kelima dengan lebih pelan, lebih jujur, dan lebih banyak tawa.',
+              createdAt: 1798768800000
+            }
+          ],
+          wishes: [
+            { id: 'w_1', title: 'Sore santai ngopi berdua sambil bawa buku & kamera', cat: 'Kuliner & Ngopi', done: false, by: 'p1', createdAt: 1798761600000 },
+            { id: 'w_2', title: 'Liburan singkat melihat pantai sampai matahari tenggelam', cat: 'Tempat Dituju', done: false, by: 'p2', createdAt: 1798761700000 },
+            { id: 'w_3', title: 'Masak menu favorit bareng dari nol tanpa pesan online', cat: 'Momen Kecil', done: false, by: 'p1', createdAt: 1798761800000 },
+            { id: 'w_4', title: 'Merayakan Anniversary ke-3 dengan penuh syukur', cat: 'Momen Kecil', done: true, by: 'p2', createdAt: 1783987200000 },
+            { id: 'w_5', title: 'Rayakan kelulusan & babak baru hidup bersama-sama', cat: 'Tujuan Besar', done: false, by: 'p1', createdAt: 1798761900000 }
+          ],
+          notes: [
+            { id: 'n_1', author: 'p1', text: 'Selamat tahun baru 2027, Fika. Mulai sekarang semua cerita kecil kita simpan di sini ya 🤍', createdAt: 1798761600000 },
+            { id: 'n_2', author: 'p2', text: 'Siap! Nanti aku tambahin foto-foto kita yang lucu-lucu juga ☕', createdAt: 1798762200000 }
+          ]
+        };
+      }
+
+      let state = loadState();
+      let currentView = 'beranda';
+      let currentMemFilter = 'all';
+      let currentWishFilter = 'all';
+      let selectedMood = 'Hangat';
+      let draftPhotoDataUrl = '';
+      let fbDb = null;
+      let fbRoomRef = null;
+      let fbUnsub = null;
+      let suppressingFbWrite = false;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return defaultData();
+          const parsed = JSON.parse(raw);
+          const def = defaultData();
+          return {
+            profile: Object.assign({}, def.profile, parsed.profile || {}),
+            activeAuthor: parsed.activeAuthor === 'p2' ? 'p2' : 'p1',
+            memories: Array.isArray(parsed.memories) ? parsed.memories : def.memories,
+            letters: Array.isArray(parsed.letters) ? parsed.letters : def.letters,
+            wishes: Array.isArray(parsed.wishes) ? parsed.wishes : def.wishes,
+            notes: Array.isArray(parsed.notes) ? parsed.notes : def.notes
+          };
+        } catch (e) {
+          return defaultData();
+        }
+      }
+
+      function saveState(skipCloud) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          toast('Memori browser penuh! Coba hapus foto lama atau unduh backup JSON.');
+        }
+        updateStorageMeter();
+        if (!skipCloud && fbRoomRef && !suppressingFbWrite) {
+          pushToFirebase();
+        }
+      }
+
+      /* =========================================
+         UTILITAS AMAN & TANGGAL
+         ========================================= */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function nl2br(str) {
+        return esc(str).replace(/\n/g, '<br>');
+      }
+
+      function parseLocalDate(isoDate) {
+        if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return new Date(2023, 6, 14);
+        const [y, m, d] = isoDate.split('-').map(Number);
+        return new Date(y, m - 1, d, 0, 0, 0);
+      }
+
+      function todayISO() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      function formatDateID(isoDate) {
+        const dt = parseLocalDate(isoDate);
+        return `${dt.getDate()} ${MONTHS_ID[dt.getMonth()]} ${dt.getFullYear()}`;
+      }
+
+      function formatShortPostmark(isoDate) {
+        const dt = parseLocalDate(isoDate);
+        const dd = String(dt.getDate()).padStart(2, '0');
+        const mm = String(dt.getMonth() + 1).padStart(2, '0');
+        const yy = String(dt.getFullYear()).slice(-2);
+        return `${dd}•${mm}•${yy}`;
+      }
+
+      function authorName(key) {
+        return key === 'p2' ? state.profile.p2 : state.profile.p1;
+      }
+
+      function initials() {
+        const a = (state.profile.p1 || 'D').trim().charAt(0).toUpperCase();
+        const b = (state.profile.p2 || 'F').trim().charAt(0).toUpperCase();
+        return { a, b, pair: `${a}&${b}` };
+      }
+
+      function formatBytes(bytes) {
+        if (bytes < 1024) return bytes + ' B';
+        if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' KB';
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+      }
+
+      function diffCalendar(start, now) {
+        if (now < start) return { y: 0, m: 0, d: 0, h: 0, min: 0, s: 0, totalDays: 0 };
+        let y = now.getFullYear() - start.getFullYear();
+        let m = now.getMonth() - start.getMonth();
+        let d = now.getDate() - start.getDate();
+        if (d < 0) {
+          m -= 1;
+          const prevMonthDays = new Date(now.getFullYear(), now.getMonth(), 0).getDate();
+          d += prevMonthDays;
+        }
+        if (m < 0) {
+          y -= 1;
+          m += 12;
+        }
+        const totalMs = now.getTime() - start.getTime();
+        const totalDays = Math.floor(totalMs / 86400000);
+        return {
+          y, m, d,
+          h: now.getHours(),
+          min: now.getMinutes(),
+          s: now.getSeconds(),
+          totalDays
+        };
+      }
+
+      function toast(msg) {
+        const wrap = document.getElementById('toastWrap');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.textContent = msg;
+        wrap.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateY(-6px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 2800);
+      }
+
+      /* =========================================
+         NAVIGASI & MODAL
+         ========================================= */
+      function goView(viewName, subtab) {
+        currentView = viewName;
+        document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+        const target = document.getElementById('view-' + viewName);
+        if (target) target.classList.add('active');
+
+        document.querySelectorAll('[data-nav]').forEach(btn => {
+          if (btn.classList.contains('nav-btn') || btn.classList.contains('bnav-btn')) {
+            btn.classList.toggle('active', btn.dataset.nav === viewName);
+          }
+        });
+
+        if (viewName === 'impian' && subtab) {
+          switchSubtab(subtab);
+        }
+        if (viewName === 'linimasa') renderTimeline();
+        if (viewName === 'surat') renderLetters();
+        if (viewName === 'impian') { renderWishes(); renderChat(); }
+        if (viewName === 'beranda') renderHomeHighlights();
+        if (viewName === 'ruang') syncProfileForm();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function switchSubtab(name) {
+        document.querySelectorAll('.subtab').forEach(t => t.classList.toggle('active', t.dataset.stab === name));
+        document.getElementById('panel-impian').style.display = name === 'impian' ? 'block' : 'none';
+        document.getElementById('panel-catatan').style.display = name === 'catatan' ? 'block' : 'none';
+        if (name === 'catatan') {
+          const box = document.getElementById('chatContainer');
+          box.scrollTop = box.scrollHeight;
+        }
+      }
+
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('open');
+        if (!document.querySelector('.modal-overlay.open')) {
+          document.body.style.overflow = '';
+        }
+      }
+
+      /* =========================================
+         TEMA & IDENTITAS
+         ========================================= */
+      function applyTheme(theme) {
+        const valid = ['krem', 'senja', 'malam'].includes(theme) ? theme : 'krem';
+        document.documentElement.setAttribute('data-theme', valid);
+        const metaTheme = document.querySelector('meta[name="theme-color"]');
+        if (metaTheme) {
+          metaTheme.content = valid === 'malam' ? '#1C1714' : (valid === 'senja' ? '#F2E7E3' : '#F6F0E4');
+        }
+        document.querySelectorAll('[data-theme-pick]').forEach(c => {
+          c.classList.toggle('active', c.dataset.themePick === valid);
+        });
+      }
+
+      function renderIdentity() {
+        const { a, b, pair } = initials();
+        document.title = `Halaman Kita — ${state.profile.p1} & ${state.profile.p2}`;
+        document.getElementById('hdrMonogram').textContent = pair;
+        document.getElementById('hdrSubtitle').textContent = formatShortPostmark(state.profile.startDate).replace(/•/g, ' • ');
+        document.getElementById('heroP1').textContent = state.profile.p1;
+        document.getElementById('heroP2').textContent = state.profile.p2;
+        document.getElementById('heroSince').textContent = 'SEJAK ' + formatDateID(state.profile.startDate).toUpperCase();
+        document.getElementById('svgPostmarkDate').textContent = formatShortPostmark(state.profile.startDate);
+        document.getElementById('svgPostmarkMono').textContent = `${a} & ${b}`;
+
+        document.getElementById('pillP1').textContent = state.profile.p1;
+        document.getElementById('pillP2').textContent = state.profile.p2;
+        document.getElementById('pillP1').classList.toggle('active', state.activeAuthor === 'p1');
+        document.getElementById('pillP2').classList.toggle('active', state.activeAuthor === 'p2');
+
+        document.getElementById('mfilterP1').textContent = state.profile.p1;
+        document.getElementById('mfilterP2').textContent = state.profile.p2;
+
+        document.getElementById('dailyQuoteText').textContent = `“${state.profile.dailyQuote}”`;
+        document.getElementById('dailyQuoteMeta').textContent = `— Ditulis oleh ${state.profile.dailyQuoteBy || state.profile.p1}`;
+
+        applyTheme(state.profile.theme);
+      }
+
+      /* =========================================
+         COUNTER & MILESTONE HIDUP
+         ========================================= */
+      function updateCounter() {
+        const start = parseLocalDate(state.profile.startDate);
+        const now = new Date();
+        const diff = diffCalendar(start, now);
+
+        document.getElementById('cntYears').textContent = diff.y;
+        document.getElementById('cntMonths').textContent = diff.m;
+        document.getElementById('cntDays').textContent = diff.d;
+        document.getElementById('cntHMS').textContent =
+          `${String(diff.h).padStart(2,'0')} jam • ${String(diff.min).padStart(2,'0')} menit • ${String(diff.s).padStart(2,'0')} detik`;
+        document.getElementById('cntTotalDays').textContent =
+          `${diff.totalDays.toLocaleString('id-ID')} hari bersama`;
+
+        // Anniversary berikutnya
+        let nextYear = now.getFullYear();
+        let nextAnniv = new Date(nextYear, start.getMonth(), start.getDate(), 0, 0, 0);
+        if (nextAnniv <= now) {
+          nextYear += 1;
+          nextAnniv = new Date(nextYear, start.getMonth(), start.getDate(), 0, 0, 0);
+        }
+        const prevAnniv = new Date(nextYear - 1, start.getMonth(), start.getDate(), 0, 0, 0);
+        const annivNumber = nextYear - start.getFullYear();
+        const daysLeft = Math.max(0, Math.ceil((nextAnniv - now) / 86400000));
+        const yearSpan = Math.max(1, nextAnniv - prevAnniv);
+        const pct = Math.min(100, Math.max(0, ((now - prevAnniv) / yearSpan) * 100));
+
+        document.getElementById('nextAnnivLabel').textContent =
+          `Menuju Anniversary ke-${annivNumber} (${nextAnniv.getDate()} ${MONTHS_ID[nextAnniv.getMonth()]} ${nextYear})`;
+        document.getElementById('nextAnnivCountdown').textContent =
+          daysLeft === 0 ? 'Hari ini! 🎉' : `${daysLeft} hari lagi`;
+        document.getElementById('annivProgress').style.width = pct.toFixed(1) + '%';
+      }
+
+      function renderMilestones() {
+        const start = parseLocalDate(state.profile.startDate);
+        const totalDays = diffCalendar(start, new Date()).totalDays;
+        const marks = [
+          { label: '100 Hari', days: 100 },
+          { label: '1 Tahun', days: 365 },
+          { label: '500 Hari', days: 500 },
+          { label: '2 Tahun', days: 730 },
+          { label: '1.000 Hari', days: 1000 },
+          { label: '3 Tahun', days: 1095 },
+          { label: '4 Tahun', days: 1461 },
+          { label: '5 Tahun', days: 1826 },
+          { label: '2.000 Hari', days: 2000 }
+        ];
+        const wrap = document.getElementById('milestoneChips');
+        wrap.innerHTML = marks.map(m => {
+          const reached = totalDays >= m.days;
+          return `<span class="m-chip ${reached ? 'reached' : ''}">${reached ? '✓ ' : ''}${esc(m.label)}</span>`;
+        }).join('');
+      }
+
+      function renderStats() {
+        const doneWishes = state.wishes.filter(w => w.done).length;
+        document.getElementById('statMemories').textContent = state.memories.length;
+        document.getElementById('statLetters').textContent = state.letters.length;
+        document.getElementById('statWishes').textContent = `${doneWishes}/${state.wishes.length}`;
+        document.getElementById('statNotes').textContent = state.notes.length;
+      }
+
+      function renderHomeHighlights() {
+        renderStats();
+        renderMilestones();
+
+        // Kenangan terbaru
+        const memBox = document.getElementById('homeLatestMemory');
+        if (!state.memories.length) {
+          memBox.innerHTML = `<p class="hint">Belum ada kenangan. Tambahkan foto atau cerita pertamamu di Linimasa.</p>`;
+        } else {
+          const latest = [...state.memories].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt - a.createdAt))[0];
+          memBox.innerHTML = `
+            <div style="display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; cursor:pointer;" data-open-mem="${esc(latest.id)}">
+              ${latest.photo
+                ? `<img src="${latest.photo}" alt="${esc(latest.title)}" style="width:128px; height:98px; object-fit:cover; border-radius:6px; border:1px solid var(--border); flex-shrink:0;" />`
+                : `<div style="width:110px; height:86px; border-radius:6px; border:1px solid var(--border); background:var(--paper-alt); display:grid; place-items:center; flex-shrink:0; font-family:'Courier Prime',monospace; font-size:11px; color:var(--accent); text-align:center; padding:6px;">${formatShortPostmark(latest.date)}</div>`
+              }
+              <div style="flex:1; min-width:170px;">
+                <div class="font-mono" style="font-size:11px; color:var(--ink-muted);">${esc(formatDateID(latest.date))}${latest.location ? ' • ' + esc(latest.location) : ''}</div>
+                <div class="font-hand" style="font-size:25px; line-height:1.1; margin:3px 0 6px;">${esc(latest.title)}</div>
+                <p style="margin:0; font-size:13px; color:var(--ink-soft); display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">${esc(latest.story || '')}</p>
+              </div>
+            </div>
+            <div style="margin-top:12px;">
+              <button class="btn btn-ghost btn-sm" data-nav="linimasa">Lihat seluruh linimasa →</button>
+            </div>
+          `;
+        }
+
+        // Surat terbaru
+        const letBox = document.getElementById('homeLatestLetter');
+        if (!state.letters.length) {
+          letBox.innerHTML = `<p class="hint">Belum ada surat tersimpan.</p>`;
+        } else {
+          const latestLet = [...state.letters].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0))[0];
+          const locked = isLetterLocked(latestLet);
+          letBox.innerHTML = `
+            <div style="margin-top:8px; padding:12px; border-radius:10px; background:var(--paper-alt); border:1px solid var(--border); cursor:pointer;" data-open-letter="${esc(latestLet.id)}">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                <span class="badge ${locked ? 'badge-brass' : 'badge-accent'}">${locked ? '🔒 Kapsul Waktu' : '✉ Siap Dibuka'}</span>
+                <span class="font-mono" style="font-size:10.5px; color:var(--ink-muted);">Dari ${esc(authorName(latestLet.from))}</span>
+              </div>
+              <div class="font-serif" style="font-size:20px; font-style:italic; line-height:1.25;">${esc(latestLet.title)}</div>
+              <div class="hint" style="margin-top:4px;">${locked ? 'Terbuka ' + esc(formatDateID(latestLet.unlockDate)) : 'Ketuk untuk membuka amplop'}</div>
+            </div>
+          `;
+        }
+      }
+
+      /* =========================================
+         LINIMASA POLAROID
+         ========================================= */
+      function populateYearFilter() {
+        const sel = document.getElementById('memYearFilter');
+        const currentVal = sel.value;
+        const years = [...new Set(state.memories.map(m => (m.date || '').slice(0, 4)).filter(Boolean))].sort((a, b) => b.localeCompare(a));
+        sel.innerHTML = `<option value="all">Semua Tahun</option>` +
+          years.map(y => `<option value="${esc(y)}">${esc(y)}</option>`).join('');
+        if (years.includes(currentVal)) sel.value = currentVal;
+      }
+
+      function renderTimeline() {
+        populateYearFilter();
+        const container = document.getElementById('timelineContainer');
+        const query = (document.getElementById('memSearch').value || '').trim().toLowerCase();
+        const yearFilter = document.getElementById('memYearFilter').value;
+
+        let list = state.memories.filter(m => {
+          if (currentMemFilter === 'fav' && !m.fav) return false;
+          if ((currentMemFilter === 'p1' || currentMemFilter === 'p2') && m.author !== currentMemFilter) return false;
+          if (yearFilter !== 'all' && (m.date || '').slice(0, 4) !== yearFilter) return false;
+          if (query) {
+            const hay = `${m.title} ${m.story} ${m.location} ${m.mood}`.toLowerCase();
+            if (!hay.includes(query)) return false;
+          }
+          return true;
+        });
+
+        list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+
+        if (!list.length) {
+          container.innerHTML = `
+            <div class="empty-state">
+              <div style="font-size:28px;">🌿</div>
+              <h4>Belum ada kenangan yang cocok</h4>
+              <p style="margin:0 0 14px; font-size:13.5px;">Tambahkan momen pertama kalian — otomatis masuk ke bulan &amp; tahun yang tepat.</p>
+              <button class="btn btn-primary btn-sm" id="btnEmptyAddMem">＋ Tambah Kenangan</button>
+            </div>
+          `;
+          const eb = document.getElementById('btnEmptyAddMem');
+          if (eb) eb.onclick = () => openMemoryModal();
+          return;
+        }
+
+        // Pengelompokan otomatis per Bulan & Tahun
+        const groups = new Map();
+        list.forEach(m => {
+          const dt = parseLocalDate(m.date);
+          const key = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}`;
+          const label = `${MONTHS_ID[dt.getMonth()]} ${dt.getFullYear()}`;
+          if (!groups.has(key)) groups.set(key, { label, items: [] });
+          groups.get(key).items.push(m);
+        });
+
+        let html = '';
+        for (const [, g] of groups) {
+          html += `<div class="month-group">
+            <div class="month-heading">
+              <h3>${esc(g.label)}</h3>
+              <span>${g.items.length} arsip</span>
+            </div>
+            <div class="polaroid-grid">
+              ${g.items.map(renderPolaroidCard).join('')}
+            </div>
+          </div>`;
+        }
+        container.innerHTML = html;
+      }
+
+      function renderPolaroidCard(m) {
+        const dt = parseLocalDate(m.date);
+        const dateLabel = `${dt.getDate()} ${MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear()}`;
+        const photoBlock = m.photo
+          ? `<img class="polaroid-photo" src="${m.photo}" alt="${esc(m.title)}" data-open-mem="${esc(m.id)}" loading="lazy" />`
+          : `<div class="polaroid-placeholder" data-open-mem="${esc(m.id)}">
+               <div class="ph-date">${esc(formatShortPostmark(m.date))}</div>
+               <div class="ph-title">“${esc(m.title)}”</div>
+               ${m.mood ? `<span class="badge badge-sage" style="margin-top:10px;">${esc(m.mood)}</span>` : ''}
+             </div>`;
+
+        return `
+          <article class="polaroid">
+            <div class="washi-tape"></div>
+            ${photoBlock}
+            <div class="polaroid-caption">${esc(m.title)}</div>
+            <div class="polaroid-meta">
+              <span>${esc(dateLabel)}${m.location ? ' · ' + esc(m.location) : ''}</span>
+              <span>${esc(authorName(m.author))}</span>
+            </div>
+            ${m.story ? `<p class="polaroid-story">${esc(m.story)}</p>` : ''}
+            <div class="polaroid-foot">
+              <div style="display:flex; gap:4px; align-items:center;">
+                <button class="icon-btn ${m.fav ? 'fav-on' : ''}" data-fav-mem="${esc(m.id)}" title="Favorit">${m.fav ? '★' : '☆'}</button>
+                <span class="badge">${esc(m.mood || 'Arsip')}</span>
+              </div>
+              <div style="display:flex; gap:2px;">
+                <button class="icon-btn" data-open-mem="${esc(m.id)}" title="Lihat detail">Baca</button>
+                <button class="icon-btn" data-edit-mem="${esc(m.id)}" title="Edit">✎</button>
+                <button class="icon-btn" data-del-mem="${esc(m.id)}" title="Hapus">×</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      function openMemoryModal(prefill) {
+        const form = document.getElementById('memoryForm');
+        form.reset();
+        document.getElementById('memId').value = '';
+        document.getElementById('memDate').value = todayISO();
+        document.getElementById('memModalTitle').textContent = 'Tambah Kenangan Baru';
+        draftPhotoDataUrl = '';
+        updatePhotoPreview();
+        setMoodChip('Hangat');
+
+        if (prefill && prefill.id) {
+          document.getElementById('memModalTitle').textContent = 'Edit Kenangan';
+          document.getElementById('memId').value = prefill.id;
+          document.getElementById('memTitle').value = prefill.title || '';
+          document.getElementById('memDate').value = prefill.date || todayISO();
+          document.getElementById('memLocation').value = prefill.location || '';
+          document.getElementById('memStory').value = prefill.story || '';
+          document.getElementById('memFav').checked = !!prefill.fav;
+          setMoodChip(prefill.mood || 'Hangat');
+          if (prefill.photo) {
+            draftPhotoDataUrl = prefill.photo;
+            updatePhotoPreview();
+          }
+        } else if (prefill && prefill.fromWish) {
+          document.getElementById('memTitle').value = prefill.title || '';
+          document.getElementById('memLocation').value = prefill.location || '';
+          document.getElementById('memStory').value = prefill.story || '';
+          setMoodChip('Spesial');
+        }
+        openModal('modalMemory');
+      }
+
+      function setMoodChip(mood) {
+        selectedMood = mood;
+        document.querySelectorAll('#moodPicker .mood-chip').forEach(c => {
+          c.classList.toggle('active', c.dataset.mood === mood);
+        });
+      }
+
+      function updatePhotoPreview(sizeBytes) {
+        const area = document.getElementById('photoPreviewArea');
+        const img = document.getElementById('memPhotoPreview');
+        const lbl = document.getElementById('photoDropLabel');
+        const hint = document.getElementById('photoSizeHint');
+        if (draftPhotoDataUrl) {
+          img.src = draftPhotoDataUrl;
+          area.style.display = 'block';
+          lbl.textContent = 'Ganti foto lain';
+          hint.textContent = sizeBytes ? `Siap disimpan (± ${formatBytes(sizeBytes)} terkompresi)` : 'Foto terpasang';
+        } else {
+          area.style.display = 'none';
+          img.src = '';
+          lbl.textContent = 'Ketuk untuk pilih foto dari galeri HP';
+          hint.textContent = '';
+        }
+      }
+
+      function compressImage(file) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onerror = () => reject(new Error('Gagal membaca file gambar'));
+          reader.onload = () => {
+            const img = new Image();
+            img.onerror = () => reject(new Error('Format gambar tidak didukung'));
+            img.onload = () => {
+              const maxW = 900;
+              const maxH = 900;
+              let w = img.width;
+              let h = img.height;
+              if (w > maxW || h > maxH) {
+                const ratio = Math.min(maxW / w, maxH / h);
+                w = Math.round(w * ratio);
+                h = Math.round(h * ratio);
+              }
+              const canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              const ctx = canvas.getContext('2d');
+              ctx.drawImage(img, 0, 0, w, h);
+              let dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+              // Jika masih > 240 KB, turunkan sedikit kualitasnya
+              if (dataUrl.length > 320000) {
+                dataUrl = canvas.toDataURL('image/jpeg', 0.56);
+              }
+              const approxBytes = Math.round((dataUrl.length * 3) / 4);
+              resolve({ dataUrl, approxBytes });
+            };
+            img.src = reader.result;
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function openMemoryDetail(id) {
+        const m = state.memories.find(x => x.id === id);
+        if (!m) return;
+        document.getElementById('detTitle').textContent = m.title;
+        document.getElementById('detContent').innerHTML = `
+          ${m.photo ? `<img src="${m.photo}" alt="${esc(m.title)}" style="width:100%; max-height:420px; object-fit:contain; background:var(--paper-alt); border-radius:10px; border:1px solid var(--border); margin-bottom:14px;" />` : ''}
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+            <span class="badge badge-accent">${esc(formatDateID(m.date))}</span>
+            ${m.location ? `<span class="badge">📍 ${esc(m.location)}</span>` : ''}
+            <span class="badge badge-sage">${esc(m.mood || 'Arsip')}</span>
+            <span class="badge">Oleh ${esc(authorName(m.author))}</span>
+          </div>
+          <p style="font-size:15.5px; line-height:1.7; color:var(--ink); margin:0 0 18px;">${m.story ? nl2br(m.story) : '<em style="color:var(--ink-muted)">Tidak ada catatan tambahan.</em>'}</p>
+          <div style="display:flex; justify-content:flex-end; gap:8px; border-top:1px dashed var(--border); padding-top:12px;">
+            <button class="btn btn-sm" data-edit-mem="${esc(m.id)}" data-close-after="modalMemoryDetail">✎ Edit</button>
+            <button class="btn btn-sm btn-danger" data-del-mem="${esc(m.id)}" data-close-after="modalMemoryDetail">Hapus</button>
+          </div>
+        `;
+        openModal('modalMemoryDetail');
+      }
+
+      /* =========================================
+         SURAT & KAPSUL WAKTU
+         ========================================= */
+      function isLetterLocked(letter) {
+        if (!letter.unlockDate) return false;
+        const unlock = parseLocalDate(letter.unlockDate);
+        const now = new Date();
+        const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0);
+        return todayStart < unlock;
+      }
+
+      function renderLetters() {
+        const container = document.getElementById('lettersContainer');
+        const list = [...state.letters].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        if (!list.length) {
+          container.innerHTML = `
+            <div class="empty-state" style="grid-column:1/-1;">
+              <div style="font-size:28px;">✉</div>
+              <h4>Kotak surat masih kosong</h4>
+              <p style="margin:0 0 14px; font-size:13.5px;">Tulis satu surat untuk pasanganmu, atau kunci sebagai kapsul waktu menuju anniversary berikutnya.</p>
+              <button class="btn btn-primary btn-sm" id="btnEmptyAddLet">✉ Tulis Surat Pertama</button>
+            </div>
+          `;
+          const eb = document.getElementById('btnEmptyAddLet');
+          if (eb) eb.onclick = openLetterWriteModal;
+          return;
+        }
+
+        const { a, b } = initials();
+        container.innerHTML = list.map(l => {
+          const locked = isLetterLocked(l);
+          const daysLeft = locked ? Math.ceil((parseLocalDate(l.unlockDate) - new Date()) / 86400000) : 0;
+          return `
+            <article class="envelope" data-open-letter="${esc(l.id)}">
+              <div class="env-top">
+                <div class="env-label">
+                  ${locked ? 'KAPSUL WAKTU' : 'SURAT TERSEGEL'}<br/>
+                  <span style="color:var(--accent);">${esc(formatShortPostmark(l.date))}</span>
+                </div>
+                <div class="postage-stamp">
+                  <strong>${esc(a + b)}</strong>
+                  <span>POS</span>
+                  <span>${esc(l.date.slice(0, 4))}</span>
+                </div>
+              </div>
+              <div class="env-body">
+                <div class="env-to">Untuk: ${esc(authorName(l.to))}</div>
+                <div class="env-title">${esc(l.title)}</div>
+              </div>
+              <div class="env-foot">
+                <div style="font-size:11.5px; color:var(--ink-muted); font-family:'Courier Prime',monospace;">
+                  Dari: ${esc(authorName(l.from))}<br/>
+                  ${locked ? `<strong style="color:var(--brass);">🔒 ${daysLeft} hari lagi</strong>` : esc(l.city || 'Siap dibuka')}
+                </div>
+                <div class="wax-seal ${locked ? 'gold' : ''}">${locked ? '🔒' : esc(a + b)}</div>
+              </div>
+            </article>
+          `;
+        }).join('');
+      }
+
+      function openLetterWriteModal() {
+        const form = document.getElementById('letterForm');
+        form.reset();
+        const sel = document.getElementById('letTo');
+        sel.innerHTML = `
+          <option value="p2">${esc(state.profile.p2)}</option>
+          <option value="p1">${esc(state.profile.p1)}</option>
+        `;
+        sel.value = state.activeAuthor === 'p1' ? 'p2' : 'p1';
+        openModal('modalLetterWrite');
+      }
+
+      function openLetterRead(id) {
+        const l = state.letters.find(x => x.id === id);
+        if (!l) return;
+        const locked = isLetterLocked(l);
+        if (locked) {
+          const daysLeft = Math.ceil((parseLocalDate(l.unlockDate) - new Date()) / 86400000);
+          document.getElementById('readModalTitle').textContent = 'Kapsul Waktu Terkunci';
+          document.getElementById('readLetterContent').innerHTML = `
+            <div style="text-align:center; padding:26px 12px;">
+              <div class="wax-seal gold" style="width:68px; height:68px; font-size:24px; margin:0 auto 14px;">🔒</div>
+              <h4 class="font-serif" style="font-size:26px; margin:0 0 6px;">${esc(l.title)}</h4>
+              <p style="color:var(--ink-soft); font-size:14px; max-width:380px; margin:0 auto 14px;">
+                Surat dari <strong>${esc(authorName(l.from))}</strong> untuk <strong>${esc(authorName(l.to))}</strong> ini sengaja disegel sampai tanggal <strong>${esc(formatDateID(l.unlockDate))}</strong> (${daysLeft} hari lagi).
+              </p>
+              <span class="badge badge-brass">Simpan rapat dulu, buka tepat waktunya ✨</span>
+              <div style="margin-top:22px;">
+                <button class="btn btn-sm btn-danger" data-del-letter="${esc(l.id)}">Hapus Kapsul</button>
+              </div>
+            </div>
+          `;
+          openModal('modalLetterRead');
+          return;
+        }
+
+        document.getElementById('readModalTitle').textContent = l.title;
+        document.getElementById('readLetterContent').innerHTML = `
+          <div class="stationery">
+            <div class="stationery-date">${l.city ? esc(l.city) + ', ' : ''}${esc(formatDateID(l.date))}</div>
+            <div class="stationery-greeting">Untuk ${esc(authorName(l.to))},</div>
+            <div class="stationery-body">${nl2br(l.body)}</div>
+            <div class="stationery-sign">— ${esc(authorName(l.from))}</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:14px;">
+            <span class="hint">${l.unlockDate ? 'Kapsul waktu terbuka • ' + esc(formatDateID(l.unlockDate)) : 'Tersimpan di arsip surat kita'}</span>
+            <button class="btn btn-sm btn-danger" data-del-letter="${esc(l.id)}">Hapus Surat</button>
+          </div>
+        `;
+        openModal('modalLetterRead');
+      }
+
+      /* =========================================
+         IMPIAN & CATATAN KECIL
+         ========================================= */
+      function renderWishes() {
+        const container = document.getElementById('wishContainer');
+        const list = state.wishes.filter(w => {
+          if (currentWishFilter === 'open') return !w.done;
+          if (currentWishFilter === 'done') return w.done;
+          return true;
+        }).sort((a, b) => Number(a.done) - Number(b.done) || (b.createdAt || 0) - (a.createdAt || 0));
+
+        if (!list.length) {
+          container.innerHTML = `<div class="empty-state"><h4>Daftar impian masih kosong</h4><p style="margin:0; font-size:13.5px;">Tulis satu harapan kecil di atas untuk mulai dicicil bersama.</p></div>`;
+          return;
+        }
+
+        container.innerHTML = list.map(w => `
+          <div class="wish-item ${w.done ? 'done' : ''}">
+            <button class="wish-check" data-toggle-wish="${esc(w.id)}" aria-label="Tandai selesai">✓</button>
+            <div class="wish-content">
+              <p class="wish-title">${esc(w.title)}</p>
+              <div class="wish-meta">
+                <span class="badge ${w.done ? 'badge-sage' : ''}">${esc(w.cat || 'Momen Kecil')}</span>
+                <span>oleh ${esc(authorName(w.by))}</span>
+                ${w.done ? `<button class="btn btn-ghost btn-sm" style="padding:2px 8px; color:var(--accent);" data-wish-to-mem="${esc(w.id)}">✦ Jadikan Kenangan</button>` : ''}
+              </div>
+            </div>
+            <button class="icon-btn" data-del-wish="${esc(w.id)}" title="Hapus">×</button>
+          </div>
+        `).join('');
+      }
+
+      function renderChat() {
+        const container = document.getElementById('chatContainer');
+        const list = [...state.notes].sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        if (!list.length) {
+          container.innerHTML = `<p class="hint" style="text-align:center; margin:20px 0;">Belum ada catatan singkat. Kirim sapaan kecil untuk pasanganmu!</p>`;
+          return;
+        }
+        container.innerHTML = list.map(n => {
+          const isMe = n.author === state.activeAuthor;
+          const dt = new Date(n.createdAt || Date.now());
+          const ts = `${dt.getDate()} ${MONTHS_SHORT[dt.getMonth()]} ${String(dt.getHours()).padStart(2,'0')}:${String(dt.getMinutes()).padStart(2,'0')}`;
+          return `
+            <div class="bubble-row ${isMe ? 'me' : 'partner'}">
+              <div class="bubble">${nl2br(n.text)}</div>
+              <div class="bubble-meta">
+                <span>${esc(authorName(n.author))} · ${esc(ts)}</span>
+                <button class="icon-btn" style="padding:0 4px; font-size:11px;" data-del-note="${esc(n.id)}" title="Hapus catatan">×</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+        container.scrollTop = container.scrollHeight;
+      }
+
+      /* =========================================
+         PENGATURAN, BACKUP & SMART MERGE
+         ========================================= */
+      function syncProfileForm() {
+        document.getElementById('cfgP1').value = state.profile.p1;
+        document.getElementById('cfgP2').value = state.profile.p2;
+        document.getElementById('cfgStart').value = state.profile.startDate;
+        updateStorageMeter();
+        try {
+          const savedFb = JSON.parse(localStorage.getItem(FB_KEY) || 'null');
+          if (savedFb) {
+            document.getElementById('fbRoom').value = savedFb.room || '';
+            document.getElementById('fbConfig').value = JSON.stringify(savedFb.config || {}, null, 2);
+          }
+        } catch (e) {}
+      }
+
+      function updateStorageMeter() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY) || '';
+          const bytes = raw.length * 2; // UTF-16 rough upper bound
+          const maxSafe = 4.5 * 1024 * 1024;
+          const pct = Math.min(100, (bytes / maxSafe) * 100);
+          document.getElementById('storageFill').style.width = Math.max(1, pct).toFixed(1) + '%';
+          document.getElementById('storageFill').style.background = pct > 80 ? 'var(--accent)' : 'var(--sage)';
+          document.getElementById('storageText').textContent = `${formatBytes(raw.length)} tersimpan di browser (batas aman ±4.5 MB)`;
+        } catch (e) {}
+      }
+
+      function mergeById(existing, incoming) {
+        const map = new Map();
+        existing.forEach(item => { if (item && item.id) map.set(item.id, item); });
+        let added = 0;
+        incoming.forEach(item => {
+          if (item && item.id && !map.has(item.id)) {
+            map.set(item.id, item);
+            added++;
+          }
+        });
+        return { merged: Array.from(map.values()), added };
+      }
+
+      function exportJson() {
+        const payload = {
+          app: 'Halaman Kita',
+          version: 1,
+          exportedAt: new Date().toISOString(),
+          data: state
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `halaman-kita-${todayISO()}.json`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast('File backup .json siap dikirim ke pasanganmu!');
+      }
+
+      function importJsonFile(file) {
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            const incoming = parsed.data || parsed;
+            const rMem = mergeById(state.memories, Array.isArray(incoming.memories) ? incoming.memories : []);
+            const rLet = mergeById(state.letters, Array.isArray(incoming.letters) ? incoming.letters : []);
+            const rWish = mergeById(state.wishes, Array.isArray(incoming.wishes) ? incoming.wishes : []);
+            const rNote = mergeById(state.notes, Array.isArray(incoming.notes) ? incoming.notes : []);
+            state.memories = rMem.merged;
+            state.letters = rLet.merged;
+            state.wishes = rWish.merged;
+            state.notes = rNote.merged;
+            saveState();
+            renderAll();
+            const totalAdded = rMem.added + rLet.added + rWish.added + rNote.added;
+            toast(`Berhasil digabung! ${totalAdded} item baru ditambahkan.`);
+          } catch (e) {
+            toast('File JSON tidak valid atau rusak.');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* Opsional: Firebase Real-Time Sync */
+      async function connectFirebase(config, room) {
+        if (!config || !config.projectId || !config.apiKey || !room) {
+          toast('Lengkapi apiKey, projectId, dan Kode Ruang.');
+          return;
+        }
+        try {
+          setSyncStatus('Menghubungkan ke Firebase...', false);
+          const [{ initializeApp, getApps }, { getFirestore, doc, setDoc, onSnapshot }] = await Promise.all([
+            import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+            import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+          ]);
+          const appName = 'halamanKitaApp';
+          const existing = getApps().find(a => a.name === appName);
+          const app = existing || initializeApp(config, appName);
+          fbDb = { doc, setDoc, db: getFirestore(app) };
+          const safeRoom = room.replace(/[^a-zA-Z0-9_-]/g, '-');
+          fbRoomRef = doc(fbDb.db, 'halaman_kita_rooms', safeRoom);
+
+          if (fbUnsub) fbUnsub();
+          fbUnsub = onSnapshot(fbRoomRef, snap => {
+            if (snap.exists()) {
+              const remote = snap.data().payload;
+              if (remote) {
+                suppressingFbWrite = true;
+                state.memories = mergeById(state.memories, remote.memories || []).merged;
+                state.letters = mergeById(state.letters, remote.letters || []).merged;
+                state.wishes = mergeById(state.wishes, remote.wishes || []).merged;
+                state.notes = mergeById(state.notes, remote.notes || []).merged;
+                saveState(true);
+                renderAll();
+                suppressingFbWrite = false;
+              }
+            } else {
+              pushToFirebase();
+            }
+          });
+          localStorage.setItem(FB_KEY, JSON.stringify({ room: safeRoom, config }));
+          setSyncStatus(`Tersambung online · Ruang: ${safeRoom}`, true);
+          toast('Sinkronisasi Firebase aktif!');
+        } catch (err) {
+          console.error(err);
+          setSyncStatus('Gagal tersambung (cek config & rules Firestore)', false);
+          toast('Firebase gagal tersambung — mode lokal tetap aman.');
+        }
+      }
+
+      function pushToFirebase() {
+        if (!fbDb || !fbRoomRef) return;
+        fbDb.setDoc(fbRoomRef, { payload: state, updatedAt: Date.now() }, { merge: true }).catch(() => {});
+      }
+
+      function setSyncStatus(text, isOnline) {
+        document.getElementById('syncStatusText').textContent = text;
+        document.getElementById('syncDot').classList.toggle('local', !isOnline);
+      }
+
+      /* =========================================
+         EVENT DELEGATION & INISIALISASI
+         ========================================= */
+      function renderAll() {
+        renderIdentity();
+        updateCounter();
+        renderHomeHighlights();
+        renderTimeline();
+        renderLetters();
+        renderWishes();
+        renderChat();
+        syncProfileForm();
+      }
+
+      document.addEventListener('click', e => {
+        const navBtn = e.target.closest('[data-nav]');
+        if (navBtn) {
+          goView(navBtn.dataset.nav, navBtn.dataset.subtab);
+          return;
+        }
+
+        const closeBtn = e.target.closest('[data-close]');
+        if (closeBtn) {
+          closeModal(closeBtn.dataset.close);
+          return;
+        }
+
+        const authorBtn = e.target.closest('[data-author]');
+        if (authorBtn) {
+          state.activeAuthor = authorBtn.dataset.author;
+          saveState();
+          renderIdentity();
+          renderChat();
+          toast(`Sekarang menulis sebagai ${authorName(state.activeAuthor)}`);
+          return;
+        }
+
+        const themeCard = e.target.closest('[data-theme-pick]');
+        if (themeCard) {
+          state.profile.theme = themeCard.dataset.themePick;
+          saveState();
+          applyTheme(state.profile.theme);
+          return;
+        }
+
+        const subtab = e.target.closest('[data-stab]');
+        if (subtab) {
+          switchSubtab(subtab.dataset.stab);
+          return;
+        }
+
+        const mFilter = e.target.closest('[data-mfilter]');
+        if (mFilter) {
+          currentMemFilter = mFilter.dataset.mfilter;
+          document.querySelectorAll('[data-mfilter]').forEach(p => p.classList.toggle('active', p === mFilter));
+          renderTimeline();
+          return;
+        }
+
+        const wFilter = e.target.closest('[data-wfilter]');
+        if (wFilter) {
+          currentWishFilter = wFilter.dataset.wfilter;
+          document.querySelectorAll('[data-wfilter]').forEach(p => p.classList.toggle('active', p === wFilter));
+          renderWishes();
+          return;
+        }
+
+        const moodChip = e.target.closest('#moodPicker .mood-chip');
+        if (moodChip) {
+          setMoodChip(moodChip.dataset.mood);
+          return;
+        }
+
+        const favBtn = e.target.closest('[data-fav-mem]');
+        if (favBtn) {
+          const item = state.memories.find(x => x.id === favBtn.dataset.favMem);
+          if (item) {
+            item.fav = !item.fav;
+            saveState();
+            renderTimeline();
+            toast(item.fav ? 'Ditandai sebagai kenangan favorit ★' : 'Dihapus dari favorit');
+          }
+          return;
+        }
+
+        const editMemBtn = e.target.closest('[data-edit-mem]');
+        if (editMemBtn) {
+          const after = editMemBtn.dataset.closeAfter;
+          if (after) closeModal(after);
+          const item = state.memories.find(x => x.id === editMemBtn.dataset.editMem);
+          if (item) openMemoryModal(item);
+          return;
+        }
+
+        const delMemBtn = e.target.closest('[data-del-mem]');
+        if (delMemBtn) {
+          if (confirm('Hapus kenangan ini dari linimasa?')) {
+            state.memories = state.memories.filter(x => x.id !== delMemBtn.dataset.delMem);
+            if (delMemBtn.dataset.closeAfter) closeModal(delMemBtn.dataset.closeAfter);
+            saveState();
+            renderTimeline();
+            renderHomeHighlights();
+            toast('Kenangan dihapus');
+          }
+          return;
+        }
+
+        const openMem = e.target.closest('[data-open-mem]');
+        if (openMem) {
+          openMemoryDetail(openMem.dataset.openMem);
+          return;
+        }
+
+        const openLet = e.target.closest('[data-open-letter]');
+        if (openLet) {
+          openLetterRead(openLet.dataset.openLetter);
+          return;
+        }
+
+        const delLet = e.target.closest('[data-del-letter]');
+        if (delLet) {
+          if (confirm('Hapus surat ini?')) {
+            state.letters = state.letters.filter(x => x.id !== delLet.dataset.delLetter);
+            closeModal('modalLetterRead');
+            saveState();
+            renderLetters();
+            renderHomeHighlights();
+            toast('Surat dihapus');
+          }
+          return;
+        }
+
+        const toggleWish = e.target.closest('[data-toggle-wish]');
+        if (toggleWish) {
+          const w = state.wishes.find(x => x.id === toggleWish.dataset.toggleWish);
+          if (w) {
+            w.done = !w.done;
+            saveState();
+            renderWishes();
+            renderStats();
+            toast(w.done ? 'Satu impian tercapai! ✨' : 'Dikembalikan ke daftar');
+          }
+          return;
+        }
+
+        const wishToMem = e.target.closest('[data-wish-to-mem]');
+        if (wishToMem) {
+          const w = state.wishes.find(x => x.id === wishToMem.dataset.wishToMem);
+          if (w) {
+            openMemoryModal({
+              fromWish: true,
+              title: w.title,
+              location: w.cat,
+              story: 'Salah satu impian dari daftar harapan kita yang akhirnya terwujud.'
+            });
+          }
+          return;
+        }
+
+        const delWish = e.target.closest('[data-del-wish]');
+        if (delWish) {
+          state.wishes = state.wishes.filter(x => x.id !== delWish.dataset.delWish);
+          saveState();
+          renderWishes();
+          renderStats();
+          return;
+        }
+
+        const delNote = e.target.closest('[data-del-note]');
+        if (delNote) {
+          state.notes = state.notes.filter(x => x.id !== delNote.dataset.delNote);
+          saveState();
+          renderChat();
+          renderStats();
+          return;
+        }
+
+        const sticker = e.target.closest('[data-sticker]');
+        if (sticker) {
+          state.notes.push({
+            id: uid('n'),
+            author: state.activeAuthor,
+            text: sticker.dataset.sticker,
+            createdAt: Date.now()
+          });
+          saveState();
+          renderChat();
+          renderStats();
+          return;
+        }
+
+        // Klik di luar modal untuk menutup
+        if (e.target.classList.contains('modal-overlay')) {
+          closeModal(e.target.id);
+        }
+      });
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-overlay.open').forEach(m => closeModal(m.id));
+        }
+      });
+
+      // Tombol aksi cepat
+      document.getElementById('btnQuickMemory').onclick = () => openMemoryModal();
+      document.getElementById('btnAddMemory').onclick = () => openMemoryModal();
+      document.getElementById('btnQuickLetter').onclick = openLetterWriteModal;
+      document.getElementById('btnAddLetter').onclick = openLetterWriteModal;
+
+      document.getElementById('btnEditQuote').onclick = () => {
+        document.getElementById('quoteInput').value = state.profile.dailyQuote;
+        openModal('modalQuote');
+      };
+
+      // Filter search linimasa
+      document.getElementById('memSearch').addEventListener('input', renderTimeline);
+      document.getElementById('memYearFilter').addEventListener('change', renderTimeline);
+
+      // Upload & kompres foto
+      document.getElementById('memPhotoInput').addEventListener('change', async e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        try {
+          const { dataUrl, approxBytes } = await compressImage(file);
+          draftPhotoDataUrl = dataUrl;
+          updatePhotoPreview(approxBytes);
+        } catch (err) {
+          toast('Gagal memproses foto.');
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('btnRemovePhoto').onclick = () => {
+        draftPhotoDataUrl = '';
+        updatePhotoPreview();
+      };
+
+      // Submit kenangan
+      document.getElementById('memoryForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const id = document.getElementById('memId').value;
+        const payload = {
+          title: document.getElementById('memTitle').value.trim(),
+          date: document.getElementById('memDate').value || todayISO(),
+          location: document.getElementById('memLocation').value.trim(),
+          mood: selectedMood,
+          story: document.getElementById('memStory').value.trim(),
+          fav: document.getElementById('memFav').checked,
+          photo: draftPhotoDataUrl
+        };
+        if (id) {
+          const idx = state.memories.findIndex(x => x.id === id);
+          if (idx >= 0) {
+            state.memories[idx] = Object.assign({}, state.memories[idx], payload);
+          }
+          toast('Kenangan diperbarui');
+        } else {
+          state.memories.push(Object.assign({
+            id: uid('mem'),
+            author: state.activeAuthor,
+            createdAt: Date.now()
+          }, payload));
+          toast('Kenangan tersimpan & otomatis dikelompokkan!');
+        }
+        saveState();
+        closeModal('modalMemory');
+        goView('linimasa');
+      });
+
+      // Submit surat
+      document.getElementById('letterForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.letters.push({
+          id: uid('let'),
+          from: state.activeAuthor,
+          to: document.getElementById('letTo').value,
+          city: document.getElementById('letCity').value.trim(),
+          title: document.getElementById('letTitle').value.trim(),
+          body: document.getElementById('letBody').value.trim(),
+          date: todayISO(),
+          unlockDate: document.getElementById('letUnlock').value || '',
+          createdAt: Date.now()
+        });
+        saveState();
+        closeModal('modalLetterWrite');
+        goView('surat');
+        toast('Surat disegel & masuk ke kotak surat!');
+      });
+
+      // Submit pesan sampul
+      document.getElementById('quoteForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.profile.dailyQuote = document.getElementById('quoteInput').value.trim();
+        state.profile.dailyQuoteBy = authorName(state.activeAuthor);
+        saveState();
+        renderIdentity();
+        closeModal('modalQuote');
+        toast('Pesan sampul diperbarui');
+      });
+
+      // Submit impian
+      document.getElementById('wishForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const val = document.getElementById('wishInput').value.trim();
+        if (!val) return;
+        state.wishes.push({
+          id: uid('w'),
+          title: val,
+          cat: document.getElementById('wishCat').value,
+          done: false,
+          by: state.activeAuthor,
+          createdAt: Date.now()
+        });
+        document.getElementById('wishInput').value = '';
+        saveState();
+        renderWishes();
+        renderStats();
+        toast('Impian ditambahkan ke daftar');
+      });
+
+      // Submit catatan
+      document.getElementById('chatForm').addEventListener('submit', e => {
+        e.preventDefault();
+        const val = document.getElementById('chatInput').value.trim();
+        if (!val) return;
+        state.notes.push({
+          id: uid('n'),
+          author: state.activeAuthor,
+          text: val,
+          createdAt: Date.now()
+        });
+        document.getElementById('chatInput').value = '';
+        saveState();
+        renderChat();
+        renderStats();
+      });
+
+      // Submit identitas
+      document.getElementById('profileForm').addEventListener('submit', e => {
+        e.preventDefault();
+        state.profile.p1 = document.getElementById('cfgP1').value.trim() || 'Decky';
+        state.profile.p2 = document.getElementById('cfgP2').value.trim() || 'Fika';
+        state.profile.startDate = document.getElementById('cfgStart').value || '2023-07-14';
+        saveState();
+        renderAll();
+        toast('Identitas halaman disimpan');
+      });
+
+      // Backup / Import / Snapshot
+      document.getElementById('btnExportJson').onclick = exportJson;
+      document.getElementById('importFileInput').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (f) importJsonFile(f);
+        e.target.value = '';
+      });
+
+      document.getElementById('btnCopySnapshot').onclick = async () => {
+        const text = `Halaman Kita — ${state.profile.p1} & ${state.profile.p2}\nSejak: ${formatDateID(state.profile.startDate)} (${document.getElementById('cntTotalDays').textContent})\n\n• ${state.memories.length} Kenangan\n• ${state.letters.length} Surat & Kapsul Waktu\n• ${state.wishes.filter(w=>w.done).length}/${state.wishes.length} Impian tercapai\n• ${state.notes.length} Catatan kecil`;
+        try {
+          await navigator.clipboard.writeText(text);
+          toast('Ringkasan arsip disalin!');
+        } catch (e) {
+          toast('Gagal menyalin otomatis.');
+        }
+      };
+
+      document.getElementById('btnLoadSamples').onclick = () => {
+        if (!confirm('Tambahkan kembali contoh awal? Data kalian yang sudah ada tidak akan dihapus.')) return;
+        const def = defaultData();
+        state.memories = mergeById(state.memories, def.memories).merged;
+        state.letters = mergeById(state.letters, def.letters).merged;
+        state.wishes = mergeById(state.wishes, def.wishes).merged;
+        state.notes = mergeById(state.notes, def.notes).merged;
+        saveState();
+        renderAll();
+        toast('Contoh awal dimuat kembali');
+      };
+
+      document.getElementById('btnClearAll').onclick = () => {
+        if (!confirm('Kosongkan seluruh kenangan, surat, impian, dan catatan? Disarankan unduh backup dulu.')) return;
+        state.memories = [];
+        state.letters = [];
+        state.wishes = [];
+        state.notes = [];
+        saveState();
+        renderAll();
+        toast('Arsip dikosongkan. Siap diisi cerita baru!');
+      };
+
+      document.getElementById('btnConnectFb').onclick = () => {
+        try {
+          const room = document.getElementById('fbRoom').value.trim();
+          const cfg = JSON.parse(document.getElementById('fbConfig').value.trim());
+          connectFirebase(cfg, room);
+        } catch (e) {
+          toast('Format JSON config Firebase belum valid.');
+        }
+      };
+
+      document.getElementById('btnDisconnectFb').onclick = () => {
+        if (fbUnsub) fbUnsub();
+        fbUnsub = null;
+        fbRoomRef = null;
+        fbDb = null;
+        localStorage.removeItem(FB_KEY);
+        setSyncStatus('Mode Penyimpanan Lokal (siap offline & backup JSON)', false);
+        toast('Firebase diputus, kembali ke mode lokal');
+      };
+
+      // Boot
+      renderAll();
+      setInterval(updateCounter, 1000);
+
+      // Auto-reconnect Firebase jika sebelumnya pernah disambungkan
+      try {
+        const savedFb = JSON.parse(localStorage.getItem(FB_KEY) || 'null');
+        if (savedFb && savedFb.config && savedFb.room) {
+          connectFirebase(savedFb.config, savedFb.room);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
